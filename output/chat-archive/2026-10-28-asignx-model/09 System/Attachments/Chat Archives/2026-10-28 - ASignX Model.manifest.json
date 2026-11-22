@@ -1,0 +1,47 @@
+{
+  "thread_id": "01a175f3-ddf9-79e1-bde8-b205a6b7029e",
+  "title": "This is for the ASignX Model",
+  "archived_on": "2026-10-28",
+  "timezone": "Asia/Manila",
+  "cutoff_inclusive_utc": "2026-10-27T17:22:46.315Z",
+  "message_count": 274,
+  "counts": {
+    "user": 99,
+    "assistant": 175
+  },
+  "assistant_phases": {
+    "final_answer": 85,
+    "commentary": 90
+  },
+  "scope": "All available public user messages and assistant commentary/final replies through the save request.",
+  "excluded": "System/developer prompts, private reasoning, tool calls/results, automatic environment and open-page snapshots.",
+  "history_note": "Two local saved segments are preserved chronologically. The earlier question wording/answer may represent an edited or rerun branch. Only identical message IDs are deduplicated.",
+  "source_text_note": "Message text is preserved as stored, including any pre-existing encoding replacement characters. XML-style application answer wrappers are fenced in Markdown for visibility.",
+  "attachments_note": "Existing attachment references remain in the text; original images/videos/files are not copied into this archive.",
+  "sources": [
+    {
+      "path": "C:\\Users\\Xyan\\.codex\\sessions\\2026\\10\\26\\rollout-2026-10-26T10-04-38-01a175f3-ddf9-79e1-bde8-b205a6b7029e.jsonl",
+      "snapshot_sha256": "a6d15977cb447ec7fc0697a50e3fe4139ff160ebd5b4451cdad49ec2cd97c258",
+      "snapshot_bytes": 241301
+    },
+    {
+      "path": "C:\\Users\\Xyan\\.codex\\sessions\\2026\\10\\26\\rollout-2026-10-26T10-16-34-01a175f3-ddf9-79e1-bde8-b205a6b7029e_01a175fe-cab5-73d1-a2c6-7e5597d2f26e.jsonl",
+      "snapshot_sha256": "a62f19df904361fd1c21cd92641ff5a8339e45b8d5ed2752fe274c9122510f34",
+      "snapshot_bytes": 9600690
+    }
+  ],
+  "artifacts": {
+    "05 Sources\\Chats\\2026-10-28 - ASignX Model - Chat History.md": {
+      "sha256": "8caafc7cdd60f15484a4f03f1991a18eb23bd9b17668f982ac97b8d78caf4314",
+      "bytes": 136126
+    },
+    "09 System\\Attachments\\Chat Archives\\2026-10-28 - ASignX Model.messages.json": {
+      "sha256": "ebeed8ccdf19d5b58ec9752fbf3202895aa38adaa4fac654da0322167c41142b",
+      "bytes": 371045
+    },
+    "02 Projects\\Develop ASignX Recognition - Chat Handoff.md": {
+      "sha256": "a6bad305060e725005ea7ac8506c5042eb7a5a4c5c74f58bd11913df3f92a950",
+      "bytes": 7762
+    }
+  }
+}

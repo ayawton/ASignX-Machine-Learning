@@ -1,0 +1,112 @@
+{
+  "endpoint": "https://agentaemory-mcp.vercel.app/api/mcp",
+  "initialized": true,
+  "protocol_version": "2025-03-26",
+  "temporary_bearer_normalization": false,
+  "server_info": {
+    "name": "obsidian-agent-memory",
+    "version": "1.0.0"
+  },
+  "tools": [
+    {
+      "name": "search_memory",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Topic, project, persona, or keyword to search for"
+          },
+          "agent_name": {
+            "type": "string",
+            "description": "Optional agent identifier to restrict search to memories originating from that agent (e.g. 'researcher', 'coder')"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "read_memory_note",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Relative path in the vault (e.g. 'agents/coder/architecture' or 'projects/musaba')"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "save_memory_note",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_name": {
+            "type": "string",
+            "description": "Identifier/name of the agent creating this memory (e.g. 'researcher', 'planner', 'coder')"
+          },
+          "relative_path": {
+            "type": "string",
+            "description": "Path inside the agent's folder, e.g. 'preferences', 'solutions/auth-bug', 'daily-summary'"
+          },
+          "content": {
+            "type": "string",
+            "description": "Markdown content formatted with Obsidian wiki-links [[Topic]] if applicable"
+          },
+          "frontmatter_tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Optional tags to add to YAML frontmatter (e.g. ['agent-memory', 'bugfix'])"
+          }
+        },
+        "required": [
+          "agent_name",
+          "relative_path",
+          "content"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "append_memory_log",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agent_name": {
+            "type": "string",
+            "description": "Identifier/name of the agent appending this entry (e.g. 'coder', 'debugger')"
+          },
+          "log_name": {
+            "type": "string",
+            "default": "session-log",
+            "description": "Log file name under the agent's folder, e.g. 'session-log' or 'daily'"
+          },
+          "entry": {
+            "type": "string",
+            "description": "Log entry text to append"
+          }
+        },
+        "required": [
+          "agent_name",
+          "entry"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    }
+  ],
+  "writes_performed": false
+}

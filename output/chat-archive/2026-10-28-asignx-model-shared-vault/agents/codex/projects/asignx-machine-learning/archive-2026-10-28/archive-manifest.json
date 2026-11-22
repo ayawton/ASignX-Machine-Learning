@@ -1,0 +1,49 @@
+{
+  "thread_id": "01a175f3-ddf9-79e1-bde8-b205a6b7029e",
+  "title": "This is for the ASignX Model",
+  "archived_on": "2026-10-28",
+  "timezone": "Asia/Manila",
+  "cutoff_inclusive_utc": "2026-10-27T17:35:34.150Z",
+  "message_count": 285,
+  "counts": {
+    "user": 102,
+    "assistant": 183
+  },
+  "assistant_phases": {
+    "final_answer": 87,
+    "commentary": 96
+  },
+  "scope": "All available public user messages and assistant commentary/final replies through the vault-destination clarification.",
+  "excluded": "System/developer prompts, private reasoning, tool calls/results, automatic environment and open-page snapshots.",
+  "history_note": "Two local saved segments are preserved chronologically. The earlier question wording/answer may represent an edited or rerun branch. Only identical message IDs are deduplicated.",
+  "source_text_note": "Message text is preserved as stored, including any pre-existing encoding replacement characters. XML-style application answer wrappers are fenced in Markdown for visibility.",
+  "attachments_note": "Existing attachment references remain in the text; original images/videos/files are not copied into this archive.",
+  "sources": [
+    {
+      "path": "C:\\Users\\Xyan\\.codex\\sessions\\2026\\10\\26\\rollout-2026-10-26T10-04-38-01a175f3-ddf9-79e1-bde8-b205a6b7029e.jsonl",
+      "snapshot_sha256": "a6d15977cb447ec7fc0697a50e3fe4139ff160ebd5b4451cdad49ec2cd97c258",
+      "snapshot_bytes": 241301
+    },
+    {
+      "path": "C:\\Users\\Xyan\\.codex\\sessions\\2026\\10\\26\\rollout-2026-10-26T10-16-34-01a175f3-ddf9-79e1-bde8-b205a6b7029e_01a175fe-cab5-73d1-a2c6-7e5597d2f26e.jsonl",
+      "snapshot_sha256": "ed45136be1988db7455d4bdeb6e32b5b510e3137becb8300562dea350d1737f3",
+      "snapshot_bytes": 10092346
+    }
+  ],
+  "artifacts": {
+    "agents\\codex\\projects\\asignx-machine-learning\\chat-history-2026-10-28.md": {
+      "sha256": "763d9999319530bb2703cd6936f2a22d92bc020653fd91ad3296ee8c55022060",
+      "bytes": 139223
+    },
+    "agents\\codex\\projects\\asignx-machine-learning\\archive-2026-10-28\\chat-messages.json": {
+      "sha256": "db7071889ebc5308b034c5e92e340ebe7d424634c6d16e085f9d5bc2f213348a",
+      "bytes": 380912
+    },
+    "agents\\codex\\projects\\asignx-machine-learning\\project-memory-2026-10-28.md": {
+      "sha256": "e30cf20e121a32400a82495ac86c36a1ad81e87814eb53b5a0d207125ddfbd84",
+      "bytes": 8901
+    }
+  },
+  "destination_vault": "D:/Shared memory of agents",
+  "save_method": "local filesystem; MCP authentication test returned HTTP 401"
+}
