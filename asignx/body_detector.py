@@ -47,7 +47,10 @@ class BodyHandDetector(HandDetector):
                 self._body_source_timestamp = stamp
                 stamp = max(stamp, self._body_timestamp + 1)
                 self._body_timestamp = stamp
-                image = mp.Image(image_format=mp.ImageFormat.SRGB, data=cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
+                rgb = getattr(self, "_last_rgb_frame", None)
+                if rgb is None or rgb.shape[:2] != frame.shape[:2]:
+                    rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+                image = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb)
                 pose = self._pose.detect(image) if self.static_image_mode else self._pose.detect_for_video(image, stamp)
                 face = self._face.detect(image) if self.static_image_mode else self._face.detect_for_video(image, stamp)
                 if pose.pose_landmarks:

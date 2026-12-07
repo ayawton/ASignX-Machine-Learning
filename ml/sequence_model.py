@@ -10,7 +10,7 @@ from torch import nn
 from torch.nn import functional as F
 
 from ml.model import CosinePrototypeHead, TorchKinematicEnricher
-from ml.body_context import BODY_CONTEXT_VERSION, TEMPLE_CONTEXT_VERSION, sequence_contract
+from ml.body_context import BODY_CONTEXT_VERSION, BODY_FEATURE_WIDTHS, TEMPLE_CONTEXT_VERSION, sequence_contract
 from ml.preprocessing import (
     DUAL_KINEMATIC_NUM_FEATURES,
     DUAL_NUM_FEATURES,
@@ -62,11 +62,14 @@ class SignTCNAttention(nn.Module):
         super().__init__()
         if num_classes < 2:
             raise ValueError("Need at least two classes")
-        self.use_kinematics = bool(use_kinematics) and input_size in (NUM_FEATURES, DUAL_NUM_FEATURES)
+        self.use_kinematics = bool(use_kinematics) and input_size in (NUM_FEATURES, DUAL_NUM_FEATURES, *BODY_FEATURE_WIDTHS)
         self.cosine_head = bool(cosine_head)
         self.enricher = TorchKinematicEnricher() if self.use_kinematics else None
         if self.use_kinematics:
-            in_dim = KINEMATIC_NUM_FEATURES if input_size == NUM_FEATURES else DUAL_KINEMATIC_NUM_FEATURES
+            if input_size == NUM_FEATURES:
+                in_dim = KINEMATIC_NUM_FEATURES
+            else:
+                in_dim = DUAL_KINEMATIC_NUM_FEATURES + max(0, input_size - DUAL_NUM_FEATURES)
         else:
             in_dim = input_size
 
@@ -161,7 +164,7 @@ class SignLSTM(nn.Module):
 
         self.pooling = pooling
         self.backbone = backbone
-        self.use_kinematics = bool(use_kinematics) and input_size in (NUM_FEATURES, DUAL_NUM_FEATURES)
+        self.use_kinematics = bool(use_kinematics) and input_size in (NUM_FEATURES, DUAL_NUM_FEATURES, *BODY_FEATURE_WIDTHS)
         self.cosine_head = bool(cosine_head)
         self.config = {
             "num_classes": num_classes,
@@ -178,7 +181,10 @@ class SignLSTM(nn.Module):
 
         self.enricher = TorchKinematicEnricher() if self.use_kinematics else None
         if self.use_kinematics:
-            in_dim = KINEMATIC_NUM_FEATURES if input_size == NUM_FEATURES else DUAL_KINEMATIC_NUM_FEATURES
+            if input_size == NUM_FEATURES:
+                in_dim = KINEMATIC_NUM_FEATURES
+            else:
+                in_dim = DUAL_KINEMATIC_NUM_FEATURES + max(0, input_size - DUAL_NUM_FEATURES)
         else:
             in_dim = input_size
 

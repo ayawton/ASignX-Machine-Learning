@@ -59,6 +59,7 @@ def export_static_checkpoint(
         "input_dim": input_dim,
         "hidden_sizes": hidden_sizes,
         "use_kinematic_features": bool(cfg.get("use_kinematics", model.use_kinematics)),
+        "extended_kinematics": bool(cfg.get("extended_kinematics", model.extended_kinematics)),
         "use_cosine_head": bool(cfg.get("cosine_head", model.cosine_head)),
         "residual": bool(cfg.get("residual", model.residual)),
         "class_centroids": raw_ckpt.get("class_centroids", {}),

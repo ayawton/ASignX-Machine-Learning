@@ -306,3 +306,83 @@ def test_body_context_throttle_keeps_hand_processing_every_frame(monkeypatch):
     assert len(hand_calls) == 7
     assert detector._pose.stamps == [0,50,100,101]
     assert detector._face.stamps == detector._pose.stamps
+
+
+def test_fast_right_hand_reacquisition_and_one_frame_dropout() -> None:
+    from asignx.models import HAND_LANDMARK_NAMES, HandLandmarks, Landmark
+
+    detector = HandDetector(static_image_mode=False)
+    try:
+        def mk(x: float, side: str, score: float) -> HandLandmarks:
+            return HandLandmarks(
+                landmarks=[
+                    Landmark(id=i, name=HAND_LANDMARK_NAMES[i], x=x + 0.002 * i, y=0.5, z=0.0)
+                    for i in range(21)
+                ],
+                handedness=side,
+                score=score,
+            )
+
+        # Frame 1: Strong Right hand at x=0.75
+        detector._stabilize_handedness([(mk(0.75, "Right", 0.98), None)])
+        # Frame 2: Brief 1-frame dropout
+        detector._stabilize_handedness([])
+        # Frame 3: Rapid move with uncertain flipped label -> must recover "Right"
+        reacquired = mk(0.45, "Left", 0.62)
+        detector._stabilize_handedness([(reacquired, None)])
+        assert reacquired.handedness == "Right"
+    finally:
+        detector.close()
+
+
+def test_crossed_hands_same_label_uses_temporal_continuity() -> None:
+    from asignx.models import HAND_LANDMARK_NAMES, HandLandmarks, Landmark
+
+    detector = HandDetector(static_image_mode=False)
+    try:
+        def mk(x: float, side: str, score: float) -> HandLandmarks:
+            return HandLandmarks(
+                landmarks=[
+                    Landmark(id=i, name=HAND_LANDMARK_NAMES[i], x=x + 0.002 * i, y=0.5, z=0.0)
+                    for i in range(21)
+                ],
+                handedness=side,
+                score=score,
+            )
+
+        # Frame 1: Crossed hands (Left is on viewer-left x=0.25, Right is on viewer-right x=0.75)
+        detector._stabilize_handedness([(mk(0.25, "Left", 0.96), None), (mk(0.75, "Right", 0.96), None)])
+        # Frame 2: Both mistakenly report "Right" with high score; temporal continuity must preserve crossed labels
+        h_left_pos = mk(0.26, "Right", 0.90)
+        h_right_pos = mk(0.74, "Right", 0.90)
+        detector._stabilize_handedness([(h_left_pos, None), (h_right_pos, None)])
+        assert h_left_pos.handedness == "Left"
+        assert h_right_pos.handedness == "Right"
+    finally:
+        detector.close()
+
+
+def test_prediction_stabilizer_is_fps_independent_with_timestamps() -> None:
+    from ml.predict import PredictionStabilizer
+
+    # At 60 FPS, stable_frames=5 (~133ms at 30 FPS) should not confirm in just 5 frames (~67ms).
+    stab60 = PredictionStabilizer(stable_frames=5, release_frames=10, reference_fps=30.0)
+    emitted_at_60 = None
+    for i in range(12):
+        _, emitted = stab60.update("A", timestamp=i / 60.0)
+        if emitted:
+            emitted_at_60 = i / 60.0
+            break
+    assert emitted_at_60 is not None
+    assert emitted_at_60 >= (4 / 30.0) - 1e-6
+
+    # At 15 FPS, it should confirm once >= 133ms has elapsed (frame index 2 -> 0.133s).
+    stab15 = PredictionStabilizer(stable_frames=5, release_frames=10, reference_fps=30.0)
+    emitted_at_15 = None
+    for i in range(6):
+        _, emitted = stab15.update("A", timestamp=i / 15.0)
+        if emitted:
+            emitted_at_15 = i / 15.0
+            break
+    assert emitted_at_15 is not None
+    assert np.isclose(emitted_at_15, 2 / 15.0, atol=1e-6)

@@ -181,9 +181,15 @@ class LandmarkDataset(Dataset):
             from ml.preprocessing import augment_landmarks_3d
 
             scale = self.augmentation_scale
-            aug = augment_landmarks_3d(self.raw_features[index], rng=self.rng,
-                                      max_z_deg=18 * scale, max_tilt_deg=10 * scale,
-                                      jitter_std=0.004 * scale)
+            aug = augment_landmarks_3d(
+                self.raw_features[index],
+                rng=self.rng,
+                max_z_deg=18 * scale,
+                max_tilt_deg=10 * scale,
+                jitter_std=0.004 * scale,
+                xy_scale_jitter=0.06 * scale,
+                z_scale_jitter=0.12 * scale,
+            )
             return torch.from_numpy(aug), self.targets[index]
         return self.features[index], self.targets[index]
 

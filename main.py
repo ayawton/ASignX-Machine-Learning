@@ -34,14 +34,14 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--width",
         type=int,
-        default=800,
-        help="Webcam frame width (default: 800)",
+        default=640,
+        help="Webcam frame width (default: 640)",
     )
     parser.add_argument(
         "--height",
         type=int,
-        default=600,
-        help="Webcam frame height (default: 600)",
+        default=480,
+        help="Webcam frame height (default: 480)",
     )
     parser.add_argument(
         "--max-hands",
@@ -102,6 +102,18 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--sign-calibration", help="Optional validation-fitted threshold JSON matching the static checkpoint")
     parser.add_argument("--sign-release-frames", type=int, default=10)
     parser.add_argument(
+        "--min-cosine",
+        type=float,
+        default=None,
+        help="Optional OOD gate: minimum raw cosine similarity to winning prototype (e.g. 0.85; <=0 disables)",
+    )
+    parser.add_argument(
+        "--max-centroid-dist",
+        type=float,
+        default=None,
+        help="Optional OOD gate: maximum mean landmark distance to predicted class centroid (e.g. 0.35; <=0 disables)",
+    )
+    parser.add_argument(
         "--sequence-model",
         help="Optional dynamic sequence .pth checkpoint for live motion-sign classification",
     )
@@ -114,8 +126,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--motion-threshold",
         type=float,
-        default=0.045,
-        help="Normalized velocity threshold separating static and dynamic signs (default: 0.045)",
+        default=0.028,
+        help="Normalized velocity threshold separating static and dynamic signs (default: 0.028)",
     )
     return parser.parse_args(argv)
 
@@ -129,12 +141,22 @@ def run_pipeline(args: argparse.Namespace) -> None:
     sign_recognizer = None
     unified_recognizer = None
     sequence_model_path = getattr(args, "sequence_model", None)
+    min_cosine = getattr(args, "min_cosine", None)
+    min_cosine = min_cosine if min_cosine is not None and min_cosine > 0 else None
+    max_centroid_dist = getattr(args, "max_centroid_dist", None)
+    max_centroid_dist = max_centroid_dist if max_centroid_dist is not None and max_centroid_dist > 0 else None
+
     if sequence_model_path:
         from ml.predict import SignPredictor, UnifiedSignRecognizer
         from ml.predict_sequence import SequencePredictor
 
-        static_pred = SignPredictor(args.sign_model, args.sign_confidence,
-                                    calibration_path=getattr(args, "sign_calibration", None)) if args.sign_model else None
+        static_pred = SignPredictor(
+            args.sign_model,
+            args.sign_confidence,
+            calibration_path=getattr(args, "sign_calibration", None),
+            min_cosine_similarity=min_cosine,
+            max_centroid_distance=max_centroid_dist,
+        ) if args.sign_model else None
         seq_pred = SequencePredictor(sequence_model_path, getattr(args, "sequence_confidence", 0.8))
         print(f"[INFO] Dynamic model: {sequence_model_path}")
         print(f"[INFO] Dynamic vocabulary: {', '.join(seq_pred.labels)}")
@@ -149,11 +171,18 @@ def run_pipeline(args: argparse.Namespace) -> None:
     elif args.sign_model:
         from ml.predict import SignPredictor, SignRecognizer
 
+        motion_threshold = getattr(args, "motion_threshold", None)
         sign_recognizer = SignRecognizer(
-            SignPredictor(args.sign_model, args.sign_confidence,
-                          calibration_path=getattr(args, "sign_calibration", None)),
+            SignPredictor(
+                args.sign_model,
+                args.sign_confidence,
+                calibration_path=getattr(args, "sign_calibration", None),
+                min_cosine_similarity=min_cosine,
+                max_centroid_distance=max_centroid_dist,
+            ),
             stable_frames=args.sign_stable_frames,
             release_frames=args.sign_release_frames,
+            motion_gate_threshold=motion_threshold if motion_threshold and motion_threshold > 0 else None,
         )
 
     try:

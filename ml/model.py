@@ -10,8 +10,10 @@ from torch import nn
 from torch.nn import functional as F
 
 from ml.preprocessing import (
+    ADJACENT_FINGER_PAIRS,
     DUAL_KINEMATIC_NUM_FEATURES,
     DUAL_NUM_FEATURES,
+    EXTENDED_KINEMATIC_NUM_FEATURES,
     FINGERTIP_PAIRS,
     JOINT_TRIPLETS,
     KINEMATIC_NUM_FEATURES,
@@ -19,14 +21,16 @@ from ml.preprocessing import (
     PREPROCESSING_VERSION,
     STATIC_HAND_LEGACY,
     STATIC_HAND_CANONICAL,
+    THUMB_KNUCKLE_PAIRS,
 )
 
 
 class TorchKinematicEnricher(nn.Module):
-    """Differentiable, ONNX-exportable kinematic feature enricher (63 -> 91 dims per hand)."""
+    """Differentiable, ONNX-exportable kinematic feature enricher (63 -> 91 or 103 dims per hand)."""
 
-    def __init__(self) -> None:
+    def __init__(self, *, extended: bool = False) -> None:
         super().__init__()
+        self.extended = bool(extended)
         p_idx = torch.tensor([t[0] for t in JOINT_TRIPLETS], dtype=torch.long)
         j_idx = torch.tensor([t[1] for t in JOINT_TRIPLETS], dtype=torch.long)
         c_idx = torch.tensor([t[2] for t in JOINT_TRIPLETS], dtype=torch.long)
@@ -39,6 +43,21 @@ class TorchKinematicEnricher(nn.Module):
         self.register_buffer("tip_a", tip_a, persistent=False)
         self.register_buffer("tip_b", tip_b, persistent=False)
 
+        if self.extended:
+            tk_a = torch.tensor([p[0] for p in THUMB_KNUCKLE_PAIRS], dtype=torch.long)
+            tk_b = torch.tensor([p[1] for p in THUMB_KNUCKLE_PAIRS], dtype=torch.long)
+            self.register_buffer("thumb_knuckle_a", tk_a, persistent=False)
+            self.register_buffer("thumb_knuckle_b", tk_b, persistent=False)
+
+            sp_a0 = torch.tensor([p[0][0] for p in ADJACENT_FINGER_PAIRS], dtype=torch.long)
+            sp_a1 = torch.tensor([p[0][1] for p in ADJACENT_FINGER_PAIRS], dtype=torch.long)
+            sp_b0 = torch.tensor([p[1][0] for p in ADJACENT_FINGER_PAIRS], dtype=torch.long)
+            sp_b1 = torch.tensor([p[1][1] for p in ADJACENT_FINGER_PAIRS], dtype=torch.long)
+            self.register_buffer("spread_a0", sp_a0, persistent=False)
+            self.register_buffer("spread_a1", sp_a1, persistent=False)
+            self.register_buffer("spread_b0", sp_b0, persistent=False)
+            self.register_buffer("spread_b1", sp_b1, persistent=False)
+
     def _enrich_single_hand(self, x: torch.Tensor) -> torch.Tensor:
         orig_shape = x.shape[:-1]
         flat = x.reshape(-1, 21, 3)
@@ -47,21 +66,42 @@ class TorchKinematicEnricher(nn.Module):
         v1 = flat[:, self.parent_idx] - flat[:, self.joint_idx]
         v2 = flat[:, self.child_idx] - flat[:, self.joint_idx]
         dot = (v1 * v2).sum(dim=-1)
-        denom = (torch.norm(v1, dim=-1) * torch.norm(v2, dim=-1)).clamp_min(1e-6)
+        denom = (
+            torch.sqrt((v1 * v1).sum(dim=-1) + 1e-12) * torch.sqrt((v2 * v2).sum(dim=-1) + 1e-12)
+        ).clamp_min(1e-6)
         angles = (dot / denom).clamp(-1.0, 1.0)
 
-        # 2. 10 Pairwise Fingertip Distances
+        # 2. 10 Pairwise Fingertip Distances (eps avoids NaN grad at zero distance)
         diffs = flat[:, self.tip_a] - flat[:, self.tip_b]
-        distances = torch.norm(diffs, dim=-1)
+        distances = torch.sqrt((diffs * diffs).sum(dim=-1) + 1e-12)
 
         # 3. 3D Unit Palm Normal Vector
         v_index = flat[:, 5] - flat[:, 0]
         v_pinky = flat[:, 17] - flat[:, 0]
         cross = torch.linalg.cross(v_index, v_pinky, dim=-1)
-        normals = cross / torch.norm(cross, dim=-1, keepdim=True).clamp_min(1e-6)
+        normals = cross / torch.sqrt((cross * cross).sum(dim=-1, keepdim=True) + 1e-12).clamp_min(1e-6)
 
-        enriched = torch.cat([x.reshape(-1, NUM_FEATURES), angles, distances, normals], dim=-1)
-        return enriched.reshape(*orig_shape, KINEMATIC_NUM_FEATURES)
+        parts = [x.reshape(-1, NUM_FEATURES), angles, distances, normals]
+        out_dim = KINEMATIC_NUM_FEATURES
+        if self.extended:
+            # 4. 8 Thumb-tip to MCP/PIP knuckle distances
+            tk_diffs = flat[:, self.thumb_knuckle_a] - flat[:, self.thumb_knuckle_b]
+            tk_dists = torch.sqrt((tk_diffs * tk_diffs).sum(dim=-1) + 1e-12)
+
+            # 5. 4 Adjacent-finger spread cosines
+            va = flat[:, self.spread_a1] - flat[:, self.spread_a0]
+            vb = flat[:, self.spread_b1] - flat[:, self.spread_b0]
+            sp_denom = (
+                torch.sqrt((va * va).sum(dim=-1) + 1e-12) * torch.sqrt((vb * vb).sum(dim=-1) + 1e-12)
+            ).clamp_min(1e-6)
+            spreads = ((va * vb).sum(dim=-1) / sp_denom).clamp(-1.0, 1.0)
+            parts.extend((tk_dists, spreads))
+            out_dim = EXTENDED_KINEMATIC_NUM_FEATURES
+
+        enriched = torch.cat(parts, dim=-1)
+        present = (x.reshape(-1, NUM_FEATURES).abs().amax(dim=-1, keepdim=True) > 1e-7).to(enriched.dtype)
+        enriched = enriched * present
+        return enriched.reshape(*orig_shape, out_dim)
 
     def forward(self, features: torch.Tensor) -> torch.Tensor:
         width = features.shape[-1]
@@ -71,6 +111,11 @@ class TorchKinematicEnricher(nn.Module):
             left = self._enrich_single_hand(features[..., :NUM_FEATURES])
             right = self._enrich_single_hand(features[..., NUM_FEATURES:])
             return torch.cat([left, right], dim=-1)
+        if width > DUAL_NUM_FEATURES:
+            left = self._enrich_single_hand(features[..., :NUM_FEATURES])
+            right = self._enrich_single_hand(features[..., NUM_FEATURES:DUAL_NUM_FEATURES])
+            context = features[..., DUAL_NUM_FEATURES:]
+            return torch.cat([left, right, context], dim=-1)
         raise ValueError(f"Unsupported feature width for kinematic enricher: {width}")
 
 
@@ -103,11 +148,20 @@ class CosinePrototypeHead(nn.Module):
         nn.init.xavier_uniform_(self.weight)
         self.log_scale = nn.Parameter(torch.tensor(float(init_scale)).log())
 
-    def forward(self, embeddings: torch.Tensor) -> torch.Tensor:
+    def forward(
+        self,
+        embeddings: torch.Tensor,
+        targets: torch.Tensor | None = None,
+        margin: float = 0.0,
+    ) -> torch.Tensor:
         norm_x = F.normalize(embeddings, p=2, dim=-1, eps=1e-6)
         norm_w = F.normalize(self.weight, p=2, dim=-1, eps=1e-6)
+        cos_theta = F.linear(norm_x, norm_w)
+        if targets is not None and margin > 0.0:
+            one_hot = F.one_hot(targets.long(), num_classes=self.num_classes).to(cos_theta.dtype)
+            cos_theta = cos_theta - one_hot * float(margin)
         scale = self.log_scale.exp().clamp(1.0, 50.0)
-        return scale * F.linear(norm_x, norm_w)
+        return scale * cos_theta
 
     @torch.no_grad()
     def append_prototype(self, prototype_vector: torch.Tensor) -> None:
@@ -128,6 +182,7 @@ class SignMLP(nn.Module):
         dropout: float = 0.2,
         *,
         use_kinematics: bool = True,
+        extended_kinematics: bool = False,
         residual: bool = True,
         cosine_head: bool = True,
         static_hand_preprocessing: str = STATIC_HAND_LEGACY,
@@ -139,6 +194,7 @@ class SignMLP(nn.Module):
             raise ValueError("Dropout must be in [0, 1)")
 
         self.use_kinematics = bool(use_kinematics)
+        self.extended_kinematics = bool(extended_kinematics) and self.use_kinematics
         self.residual = bool(residual)
         self.cosine_head = bool(cosine_head)
         if static_hand_preprocessing not in (STATIC_HAND_LEGACY, STATIC_HAND_CANONICAL):
@@ -154,9 +210,18 @@ class SignMLP(nn.Module):
             "cosine_head": self.cosine_head,
             "static_hand_preprocessing": self.static_hand_preprocessing,
         }
+        if self.extended_kinematics:
+            self.config["extended_kinematics"] = True
 
-        self.enricher = TorchKinematicEnricher() if self.use_kinematics else None
-        in_dim = KINEMATIC_NUM_FEATURES if self.use_kinematics else NUM_FEATURES
+        self.enricher = (
+            TorchKinematicEnricher(extended=self.extended_kinematics)
+            if self.use_kinematics
+            else None
+        )
+        if self.use_kinematics:
+            in_dim = EXTENDED_KINEMATIC_NUM_FEATURES if self.extended_kinematics else KINEMATIC_NUM_FEATURES
+        else:
+            in_dim = NUM_FEATURES
 
         if not self.use_kinematics and not self.residual and not self.cosine_head:
             # Legacy sequential mode for older v1 checkpoints
@@ -201,12 +266,19 @@ class SignMLP(nn.Module):
         assert self.network is not None
         return self.network[:-1](x)
 
-    def forward(self, features: torch.Tensor) -> torch.Tensor:
+    def forward(
+        self,
+        features: torch.Tensor,
+        targets: torch.Tensor | None = None,
+        cosine_margin: float = 0.0,
+    ) -> torch.Tensor:
         if self.network is not None and self.encoder is None:
             x = self.enricher(features) if self.enricher is not None else features
             return self.network(x)
         embeddings = self.encode(features)
         assert self.head is not None
+        if isinstance(self.head, CosinePrototypeHead) and targets is not None and cosine_margin > 0.0:
+            return self.head(embeddings, targets=targets, margin=cosine_margin)
         return self.head(embeddings)
 
     @torch.no_grad()

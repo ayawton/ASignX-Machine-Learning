@@ -520,13 +520,51 @@ def _is_animated_image(path: Path) -> bool:
     return False
 
 
-def _detect_hand_with_retries(detector: object, bgr: np.ndarray) -> object:
-    """Run MediaPipe hand detection with proportional border-padding & contrast retries.
+def _pad_to_webcam_aspect(
+    bgr: np.ndarray,
+    target_aspect: float = 4.0 / 3.0,
+    tolerance: float = 0.15,
+) -> np.ndarray:
+    """Letterbox-pad non-4:3 cropped images to a 4:3 canvas matching live webcam geometry.
 
-    Tightly cropped static dataset images (e.g., 200x200 ASL Alphabet crops) often clip
-    the palm/wrist margin needed by MediaPipe's SSD palm detector. Proportional border
-    padding restores spatial context without altering wrist-centered normalized features.
+    MediaPipe outputs normalized (x / width, y / height) coordinates and scales z by width.
+    Tightly cropped tall images (e.g. 66x136) otherwise stretch x by ~2.7x relative to y.
+    Standard 4:3 images (within ``tolerance``) are returned unchanged.
     """
+    h, w = bgr.shape[:2]
+    if h <= 0 or w <= 0:
+        return bgr
+    aspect = float(w) / float(h)
+    if abs(aspect - target_aspect) / target_aspect <= tolerance:
+        return bgr
+
+    # Add a small breathing margin on tightly cropped small images so fingertips/wrists
+    # do not touch the frame boundary.
+    margin = int(round(max(h, w) * 0.12)) if min(h, w) < 180 else 0
+    if aspect < target_aspect:
+        target_h = h + 2 * margin
+        target_w = int(round(target_h * target_aspect))
+    else:
+        target_w = w + 2 * margin
+        target_h = int(round(target_w / target_aspect))
+
+    pad_top = max(0, (target_h - h) // 2)
+    pad_bottom = max(0, target_h - h - pad_top)
+    pad_left = max(0, (target_w - w) // 2)
+    pad_right = max(0, target_w - w - pad_left)
+    return cv2.copyMakeBorder(
+        bgr, pad_top, pad_bottom, pad_left, pad_right, cv2.BORDER_REPLICATE
+    )
+
+
+def _detect_hand_with_retries(detector: object, bgr: np.ndarray) -> object:
+    """Run MediaPipe hand detection with 4:3 aspect normalization and border-padding retries.
+
+    Tightly cropped static dataset images (e.g., 66x136 or 200x200 crops) distort
+    normalized x/y/z proportions and often clip the palm/wrist margin needed by
+    MediaPipe's SSD palm detector. Letterboxing to 4:3 restores webcam-matching geometry.
+    """
+    bgr = _pad_to_webcam_aspect(bgr)
     result, _ = detector.process(bgr, draw=False)  # type: ignore[attr-defined]
     if result.hand_detected and result.all_hands:
         return result

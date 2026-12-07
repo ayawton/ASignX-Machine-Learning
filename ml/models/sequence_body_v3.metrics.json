@@ -1,9 +1,14 @@
 {
   "labels": [
     "Hello",
-    "J"
+    "J",
+    "No",
+    "Please",
+    "Thank You",
+    "Yes",
+    "Z"
   ],
-  "best_epoch": 4,
+  "best_epoch": 14,
   "validation": {
     "accuracy": 1.0,
     "macro_precision": 1.0,
@@ -21,24 +26,114 @@
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "support": 3
+        "support": 7
+      },
+      "No": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 6
+      },
+      "Please": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 6
+      },
+      "Thank You": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 6
+      },
+      "Yes": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 6
+      },
+      "Z": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 6
       }
     },
     "labels": [
       "Hello",
-      "J"
+      "J",
+      "No",
+      "Please",
+      "Thank You",
+      "Yes",
+      "Z"
     ],
     "confusion_matrix": [
       [
         7,
+        0,
+        0,
+        0,
+        0,
+        0,
         0
       ],
       [
         0,
-        3
+        7,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6
       ]
     ],
-    "loss": 0.007406751811504364
+    "loss": 0.011751648715951225
   },
   "test": {
     "accuracy": 1.0,
@@ -57,24 +152,114 @@
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "support": 3
+        "support": 7
+      },
+      "No": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 6
+      },
+      "Please": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 6
+      },
+      "Thank You": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 6
+      },
+      "Yes": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 6
+      },
+      "Z": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 6
       }
     },
     "labels": [
       "Hello",
-      "J"
+      "J",
+      "No",
+      "Please",
+      "Thank You",
+      "Yes",
+      "Z"
     ],
     "confusion_matrix": [
       [
         7,
+        0,
+        0,
+        0,
+        0,
+        0,
         0
       ],
       [
         0,
-        3
+        7,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6
       ]
     ],
-    "loss": 0.04248222410678863
+    "loss": 0.023490276526321064
   },
   "selection_metric": "macro_f1",
   "benchmark": "legacy_session_groups_not_signer_independent",
@@ -82,95 +267,275 @@
     {
       "epoch": 1,
       "lr": 0.0014985299126790623,
-      "train_loss": 1.5805500095540828,
+      "train_loss": 2.4314134429773517,
       "validation": {
-        "accuracy": 0.7,
-        "macro_precision": 0.35,
-        "macro_recall": 0.5,
-        "macro_f1": 0.4117647058823529,
-        "weighted_f1": 0.5764705882352941,
+        "accuracy": 0.5454545454545454,
+        "macro_precision": 0.5054302422723476,
+        "macro_recall": 0.5272108843537414,
+        "macro_f1": 0.4424463631606489,
+        "weighted_f1": 0.4632005494505495,
         "per_class": {
           "Hello": {
-            "precision": 0.7,
-            "recall": 1.0,
-            "f1": 0.8235294117647058,
+            "precision": 1.0,
+            "recall": 0.8571428571428571,
+            "f1": 0.923076923076923,
             "support": 7
           },
           "J": {
+            "precision": 0.7777777777777778,
+            "recall": 1.0,
+            "f1": 0.8750000000000001,
+            "support": 7
+          },
+          "No": {
+            "precision": 0.4444444444444444,
+            "recall": 0.6666666666666666,
+            "f1": 0.5333333333333333,
+            "support": 6
+          },
+          "Please": {
+            "precision": 0.3157894736842105,
+            "recall": 1.0,
+            "f1": 0.4799999999999999,
+            "support": 6
+          },
+          "Thank You": {
             "precision": 0.0,
             "recall": 0.0,
             "f1": 0.0,
-            "support": 3
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 0.16666666666666666,
+            "f1": 0.2857142857142857,
+            "support": 6
+          },
+          "Z": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
-            7,
+            6,
+            1,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
-            3,
+            0,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            4,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            4,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            5,
+            0,
+            0,
             0
           ]
         ],
-        "loss": 0.3634339332580566
+        "loss": 1.218459346077659
       }
     },
     {
       "epoch": 2,
       "lr": 0.001494125452479286,
-      "train_loss": 0.7136847972869873,
+      "train_loss": 1.2436189673107523,
       "validation": {
-        "accuracy": 0.7,
-        "macro_precision": 0.75,
-        "macro_recall": 0.7857142857142857,
-        "macro_f1": 0.696969696969697,
-        "weighted_f1": 0.7090909090909091,
+        "accuracy": 0.9318181818181818,
+        "macro_precision": 0.9353741496598638,
+        "macro_recall": 0.9285714285714286,
+        "macro_f1": 0.9282384282384283,
+        "weighted_f1": 0.9315003178639543,
         "per_class": {
           "Hello": {
             "precision": 1.0,
-            "recall": 0.5714285714285714,
-            "f1": 0.7272727272727273,
+            "recall": 1.0,
+            "f1": 1.0,
             "support": 7
           },
           "J": {
-            "precision": 0.5,
+            "precision": 1.0,
             "recall": 1.0,
-            "f1": 0.6666666666666666,
-            "support": 3
+            "f1": 1.0,
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "f1": 0.9090909090909091,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "f1": 0.9090909090909091,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "f1": 0.923076923076923,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "f1": 0.923076923076923,
+            "support": 6
+          },
+          "Z": {
+            "precision": 0.8333333333333334,
+            "recall": 0.8333333333333334,
+            "f1": 0.8333333333333334,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
-            4,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            5
           ]
         ],
-        "loss": 0.4202686309814453
+        "loss": 0.3508058190345764
       }
     },
     {
       "epoch": 3,
       "lr": 0.0014868040017928731,
-      "train_loss": 0.2995812012390657,
+      "train_loss": 0.719724006757835,
       "validation": {
-        "accuracy": 1.0,
-        "macro_precision": 1.0,
-        "macro_recall": 1.0,
-        "macro_f1": 1.0,
-        "weighted_f1": 1.0,
+        "accuracy": 0.9772727272727273,
+        "macro_precision": 0.979591836734694,
+        "macro_recall": 0.9761904761904762,
+        "macro_f1": 0.9760239760239761,
+        "weighted_f1": 0.9771137952956135,
         "per_class": {
           "Hello": {
             "precision": 1.0,
@@ -182,36 +547,126 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "f1": 0.923076923076923,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "f1": 0.9090909090909091,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            5
           ]
         ],
-        "loss": 0.021030917763710022
+        "loss": 0.11660348962653767
       }
     },
     {
       "epoch": 4,
       "lr": 0.00147659445504083,
-      "train_loss": 0.19664821164174515,
+      "train_loss": 0.4986220088647437,
       "validation": {
-        "accuracy": 1.0,
-        "macro_precision": 1.0,
-        "macro_recall": 1.0,
-        "macro_f1": 1.0,
-        "weighted_f1": 1.0,
+        "accuracy": 0.9772727272727273,
+        "macro_precision": 0.9795918367346939,
+        "macro_recall": 0.9761904761904763,
+        "macro_f1": 0.9760239760239761,
+        "weighted_f1": 0.9771137952956135,
         "per_class": {
           "Hello": {
             "precision": 1.0,
@@ -223,36 +678,126 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "f1": 0.9090909090909091,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "f1": 0.923076923076923,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.007406751811504364
+        "loss": 0.11172566630623558
       }
     },
     {
       "epoch": 5,
       "lr": 0.0014635371046398894,
-      "train_loss": 0.2712938839739019,
+      "train_loss": 0.4202763376458321,
       "validation": {
-        "accuracy": 1.0,
-        "macro_precision": 1.0,
-        "macro_recall": 1.0,
-        "macro_f1": 1.0,
-        "weighted_f1": 1.0,
+        "accuracy": 0.9772727272727273,
+        "macro_precision": 0.9795918367346939,
+        "macro_recall": 0.9761904761904763,
+        "macro_f1": 0.9760239760239761,
+        "weighted_f1": 0.9771137952956135,
         "per_class": {
           "Hello": {
             "precision": 1.0,
@@ -264,36 +809,126 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "f1": 0.9090909090909091,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "f1": 0.923076923076923,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.022824855148792268
+        "loss": 0.06952380727637898
       }
     },
     {
       "epoch": 6,
       "lr": 0.0014476834819867473,
-      "train_loss": 0.19076092134822498,
+      "train_loss": 0.4051922447014349,
       "validation": {
-        "accuracy": 1.0,
-        "macro_precision": 1.0,
-        "macro_recall": 1.0,
-        "macro_f1": 1.0,
-        "weighted_f1": 1.0,
+        "accuracy": 0.9772727272727273,
+        "macro_precision": 0.9795918367346939,
+        "macro_recall": 0.9761904761904763,
+        "macro_f1": 0.9760239760239761,
+        "weighted_f1": 0.9771137952956135,
         "per_class": {
           "Hello": {
             "precision": 1.0,
@@ -305,30 +940,120 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "f1": 0.9090909090909091,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "f1": 0.923076923076923,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.14866349697113038
+        "loss": 0.06258501755920323
       }
     },
     {
       "epoch": 7,
       "lr": 0.0014290961540871848,
-      "train_loss": 0.28414221785285254,
+      "train_loss": 0.36539127635214613,
       "validation": {
         "accuracy": 1.0,
         "macro_precision": 1.0,
@@ -346,30 +1071,120 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.07002477049827575
+        "loss": 0.03232499753887003
       }
     },
     {
       "epoch": 8,
       "lr": 0.0014078484766326784,
-      "train_loss": 0.18570532175627621,
+      "train_loss": 0.32584846544759877,
       "validation": {
         "accuracy": 1.0,
         "macro_precision": 1.0,
@@ -387,30 +1202,120 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.01638045608997345
+        "loss": 0.015017726543274794
       }
     },
     {
       "epoch": 9,
       "lr": 0.0013840243044990013,
-      "train_loss": 0.17196444354274057,
+      "train_loss": 0.35746952258243464,
       "validation": {
         "accuracy": 1.0,
         "macro_precision": 1.0,
@@ -428,36 +1333,126 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.010879911482334137
+        "loss": 0.028185604309493847
       }
     },
     {
       "epoch": 10,
       "lr": 0.0013577176608093359,
-      "train_loss": 0.19894763149998404,
+      "train_loss": 0.3224675133438308,
       "validation": {
-        "accuracy": 1.0,
-        "macro_precision": 1.0,
-        "macro_recall": 1.0,
-        "macro_f1": 1.0,
-        "weighted_f1": 1.0,
+        "accuracy": 0.9772727272727273,
+        "macro_precision": 0.9795918367346939,
+        "macro_recall": 0.9761904761904763,
+        "macro_f1": 0.9760239760239761,
+        "weighted_f1": 0.9771137952956135,
         "per_class": {
           "Hello": {
             "precision": 1.0,
@@ -469,30 +1464,120 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "f1": 0.9090909090909091,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "f1": 0.923076923076923,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.014653399586677551
+        "loss": 0.04218506034124981
       }
     },
     {
       "epoch": 11,
       "lr": 0.001329032365867963,
-      "train_loss": 0.1676659109917554,
+      "train_loss": 0.30100832949030587,
       "validation": {
         "accuracy": 1.0,
         "macro_precision": 1.0,
@@ -510,30 +1595,120 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.02396925091743469
+        "loss": 0.01246854933825406
       }
     },
     {
       "epoch": 12,
       "lr": 0.0012980816274289517,
-      "train_loss": 0.16162378815087405,
+      "train_loss": 0.3042709115564514,
       "validation": {
         "accuracy": 1.0,
         "macro_precision": 1.0,
@@ -551,36 +1726,126 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.03591887056827545
+        "loss": 0.011953066526488825
       }
     },
     {
       "epoch": 13,
       "lr": 0.0012649875939168731,
-      "train_loss": 0.16382774710655212,
+      "train_loss": 0.29433991594018094,
       "validation": {
-        "accuracy": 1.0,
-        "macro_precision": 1.0,
-        "macro_recall": 1.0,
-        "macro_f1": 1.0,
-        "weighted_f1": 1.0,
+        "accuracy": 0.9772727272727273,
+        "macro_precision": 0.9795918367346939,
+        "macro_recall": 0.9761904761904763,
+        "macro_f1": 0.9760239760239761,
+        "weighted_f1": 0.9771137952956135,
         "per_class": {
           "Hello": {
             "precision": 1.0,
@@ -592,30 +1857,120 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "f1": 0.9090909090909091,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "f1": 0.923076923076923,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.04101854264736175
+        "loss": 0.037257917394692246
       }
     },
     {
       "epoch": 14,
       "lr": 0.0012298808723627739,
-      "train_loss": 0.16952874037352475,
+      "train_loss": 0.2939460328514712,
       "validation": {
         "accuracy": 1.0,
         "macro_precision": 1.0,
@@ -633,30 +1988,120 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.023683565855026244
+        "loss": 0.011751648715951225
       }
     },
     {
       "epoch": 15,
       "lr": 0.0011929000129578928,
-      "train_loss": 0.1583276634866541,
+      "train_loss": 0.29277969626565054,
       "validation": {
         "accuracy": 1.0,
         "macro_precision": 1.0,
@@ -674,30 +2119,120 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.016305291652679445
+        "loss": 0.013011084361509844
       }
     },
     {
       "epoch": 16,
       "lr": 0.0011541909622593525,
-      "train_loss": 0.15958198769526047,
+      "train_loss": 0.2878215970770683,
       "validation": {
         "accuracy": 1.0,
         "macro_precision": 1.0,
@@ -715,36 +2250,126 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.015257808566093444
+        "loss": 0.014381207525730133
       }
     },
     {
       "epoch": 17,
       "lr": 0.001113906487205778,
-      "train_loss": 0.15157894519242374,
+      "train_loss": 0.29087927813974684,
       "validation": {
-        "accuracy": 1.0,
-        "macro_precision": 1.0,
-        "macro_recall": 1.0,
-        "macro_f1": 1.0,
-        "weighted_f1": 1.0,
+        "accuracy": 0.9772727272727273,
+        "macro_precision": 0.9795918367346939,
+        "macro_recall": 0.9761904761904763,
+        "macro_f1": 0.9760239760239761,
+        "weighted_f1": 0.9771137952956135,
         "per_class": {
           "Hello": {
             "precision": 1.0,
@@ -756,30 +2381,120 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "f1": 0.9090909090909091,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "f1": 0.923076923076923,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.01692933738231659
+        "loss": 0.03269812566312877
       }
     },
     {
       "epoch": 18,
       "lr": 0.0010722055722159791,
-      "train_loss": 0.15691289576617154,
+      "train_loss": 0.2875232949775735,
       "validation": {
         "accuracy": 1.0,
         "macro_precision": 1.0,
@@ -797,30 +2512,120 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.020710402727127077
+        "loss": 0.02035592496395111
       }
     },
     {
       "epoch": 19,
       "lr": 0.0010292527917500852,
-      "train_loss": 0.15049958229064941,
+      "train_loss": 0.28628715270541494,
       "validation": {
         "accuracy": 1.0,
         "macro_precision": 1.0,
@@ -838,30 +2643,120 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.024489210546016695
+        "loss": 0.01513507521965287
       }
     },
     {
       "epoch": 20,
       "lr": 0.0009852176608093359,
-      "train_loss": 0.15163137018680573,
+      "train_loss": 0.28050141847195403,
       "validation": {
         "accuracy": 1.0,
         "macro_precision": 1.0,
@@ -879,36 +2774,126 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.022419703006744385
+        "loss": 0.020897631618109615
       }
     },
     {
       "epoch": 21,
       "lr": 0.0009402739659378168,
-      "train_loss": 0.14998066425323486,
+      "train_loss": 0.28091713708917093,
       "validation": {
-        "accuracy": 1.0,
-        "macro_precision": 1.0,
-        "macro_recall": 1.0,
-        "macro_f1": 1.0,
-        "weighted_f1": 1.0,
+        "accuracy": 0.9772727272727273,
+        "macro_precision": 0.9795918367346939,
+        "macro_recall": 0.9761904761904763,
+        "macro_f1": 0.9760239760239761,
+        "weighted_f1": 0.9771137952956135,
         "per_class": {
           "Hello": {
             "precision": 1.0,
@@ -920,30 +2905,120 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "f1": 0.9090909090909091,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "f1": 0.923076923076923,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.020986759662628175
+        "loss": 0.037068555639548736
       }
     },
     {
       "epoch": 22,
       "lr": 0.000894599079366365,
-      "train_loss": 0.15291475436904214,
+      "train_loss": 0.2809311071208104,
       "validation": {
         "accuracy": 1.0,
         "macro_precision": 1.0,
@@ -961,30 +3036,120 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.01833904832601547
+        "loss": 0.013843035833402113
       }
     },
     {
       "epoch": 23,
       "lr": 0.0008483732590054069,
-      "train_loss": 0.15088284828446127,
+      "train_loss": 0.2794839793845162,
       "validation": {
         "accuracy": 1.0,
         "macro_precision": 1.0,
@@ -1002,30 +3167,120 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.019094371795654298
+        "loss": 0.015658448365601627
       }
     },
     {
       "epoch": 24,
       "lr": 0.0008017789370493386,
-      "train_loss": 0.15765512395988812,
+      "train_loss": 0.2787394872601168,
       "validation": {
         "accuracy": 1.0,
         "macro_precision": 1.0,
@@ -1043,30 +3298,120 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.021910923719406127
+        "loss": 0.016688503324985504
       }
     },
     {
       "epoch": 25,
       "lr": 0.000755,
-      "train_loss": 0.1522931537844918,
+      "train_loss": 0.2814360975910345,
       "validation": {
         "accuracy": 1.0,
         "macro_precision": 1.0,
@@ -1084,36 +3429,126 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.025557950139045715
+        "loss": 0.02156256918202747
       }
     },
     {
       "epoch": 26,
       "lr": 0.0007082210629506616,
-      "train_loss": 0.1567597050558437,
+      "train_loss": 0.28851467062154584,
       "validation": {
-        "accuracy": 1.0,
-        "macro_precision": 1.0,
-        "macro_recall": 1.0,
-        "macro_f1": 1.0,
-        "weighted_f1": 1.0,
+        "accuracy": 0.9772727272727273,
+        "macro_precision": 0.9795918367346939,
+        "macro_recall": 0.9761904761904763,
+        "macro_f1": 0.9760239760239761,
+        "weighted_f1": 0.9771137952956135,
         "per_class": {
           "Hello": {
             "precision": 1.0,
@@ -1125,30 +3560,120 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "f1": 0.9090909090909091,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "f1": 0.923076923076923,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.02787841558456421
+        "loss": 0.06232669306072322
       }
     },
     {
       "epoch": 27,
       "lr": 0.0006616267409945934,
-      "train_loss": 0.15075194835662842,
+      "train_loss": 0.28384794673153774,
       "validation": {
         "accuracy": 1.0,
         "macro_precision": 1.0,
@@ -1166,30 +3691,120 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.02602824866771698
+        "loss": 0.015050534158945084
       }
     },
     {
       "epoch": 28,
       "lr": 0.0006154009206336352,
-      "train_loss": 0.15159550986506723,
+      "train_loss": 0.2776034824897588,
       "validation": {
         "accuracy": 1.0,
         "macro_precision": 1.0,
@@ -1207,30 +3822,120 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.023185576498508453
+        "loss": 0.014642640270970085
       }
     },
     {
       "epoch": 29,
       "lr": 0.0005697260340621832,
-      "train_loss": 0.1512991122224114,
+      "train_loss": 0.28350075816861087,
       "validation": {
         "accuracy": 1.0,
         "macro_precision": 1.0,
@@ -1248,36 +3953,126 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.021022628247737884
+        "loss": 0.01401550830765204
       }
     },
     {
       "epoch": 30,
       "lr": 0.0005247823391906645,
-      "train_loss": 0.148853178051385,
+      "train_loss": 0.27950350963389936,
       "validation": {
-        "accuracy": 1.0,
-        "macro_precision": 1.0,
-        "macro_recall": 1.0,
-        "macro_f1": 1.0,
-        "weighted_f1": 1.0,
+        "accuracy": 0.9772727272727273,
+        "macro_precision": 0.9795918367346939,
+        "macro_recall": 0.9761904761904763,
+        "macro_f1": 0.9760239760239761,
+        "weighted_f1": 0.9771137952956135,
         "per_class": {
           "Hello": {
             "precision": 1.0,
@@ -1289,30 +4084,120 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "f1": 0.9090909090909091,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "f1": 0.923076923076923,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.0197155624628067
+        "loss": 0.05709164623509754
       }
     },
     {
       "epoch": 31,
       "lr": 0.0004807472082499152,
-      "train_loss": 0.14689661697907883,
+      "train_loss": 0.30605517443597624,
       "validation": {
         "accuracy": 1.0,
         "macro_precision": 1.0,
@@ -1330,30 +4215,120 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.019245845079421998
+        "loss": 0.015577611936764284
       }
     },
     {
       "epoch": 32,
       "lr": 0.0004377944277840209,
-      "train_loss": 0.14939837564121594,
+      "train_loss": 0.2782620616218587,
       "validation": {
         "accuracy": 1.0,
         "macro_precision": 1.0,
@@ -1371,30 +4346,120 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.019676795601844786
+        "loss": 0.0165695727548816
       }
     },
     {
       "epoch": 33,
       "lr": 0.00039609351279422205,
-      "train_loss": 0.14746746962720697,
+      "train_loss": 0.2767065562732479,
       "validation": {
         "accuracy": 1.0,
         "macro_precision": 1.0,
@@ -1412,30 +4477,120 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.02117619216442108
+        "loss": 0.01538431000980464
       }
     },
     {
       "epoch": 34,
       "lr": 0.00035580903774064737,
-      "train_loss": 0.14935372905297714,
+      "train_loss": 0.2737853008230733,
       "validation": {
         "accuracy": 1.0,
         "macro_precision": 1.0,
@@ -1453,30 +4608,120 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.02239902913570404
+        "loss": 0.015285926447673277
       }
     },
     {
       "epoch": 35,
       "lr": 0.0003170999870421076,
-      "train_loss": 0.14521697028116745,
+      "train_loss": 0.27412903339751643,
       "validation": {
         "accuracy": 1.0,
         "macro_precision": 1.0,
@@ -1494,30 +4739,120 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.023743177950382232
+        "loss": 0.01602047478610819
       }
     },
     {
       "epoch": 36,
       "lr": 0.00028011912763722615,
-      "train_loss": 0.14584615691141647,
+      "train_loss": 0.27479515545108774,
       "validation": {
         "accuracy": 1.0,
         "macro_precision": 1.0,
@@ -1535,30 +4870,120 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.024943530559539795
+        "loss": 0.017037620598619633
       }
     },
     {
       "epoch": 37,
       "lr": 0.0002450124060831269,
-      "train_loss": 0.1456509611823342,
+      "train_loss": 0.27387952279550426,
       "validation": {
         "accuracy": 1.0,
         "macro_precision": 1.0,
@@ -1576,30 +5001,120 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.02570246160030365
+        "loss": 0.018094149502840908
       }
     },
     {
       "epoch": 38,
       "lr": 0.00021191837257104854,
-      "train_loss": 0.14571007950739426,
+      "train_loss": 0.2761926638647682,
       "validation": {
         "accuracy": 1.0,
         "macro_precision": 1.0,
@@ -1617,30 +5132,120 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.026015952229499817
+        "loss": 0.020511454140598125
       }
     },
     {
       "epoch": 39,
       "lr": 0.00018096763413203706,
-      "train_loss": 0.15096511353145947,
+      "train_loss": 0.2747424457202921,
       "validation": {
         "accuracy": 1.0,
         "macro_precision": 1.0,
@@ -1658,30 +5263,120 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.026239663362503052
+        "loss": 0.02045546743002805
       }
     },
     {
       "epoch": 40,
       "lr": 0.0001522823391906642,
-      "train_loss": 0.14255867627534,
+      "train_loss": 0.27628460341166955,
       "validation": {
         "accuracy": 1.0,
         "macro_precision": 1.0,
@@ -1699,30 +5394,120 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.02627517282962799
+        "loss": 0.021768288178877396
       }
     },
     {
       "epoch": 41,
       "lr": 0.00012597569550099893,
-      "train_loss": 0.1494388228113001,
+      "train_loss": 0.272460630675054,
       "validation": {
         "accuracy": 1.0,
         "macro_precision": 1.0,
@@ -1740,30 +5525,120 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.026118981838226318
+        "loss": 0.023887686770070683
       }
     },
     {
       "epoch": 42,
       "lr": 0.00010215152336732163,
-      "train_loss": 0.15151959522203964,
+      "train_loss": 0.27413363561729076,
       "validation": {
         "accuracy": 1.0,
         "macro_precision": 1.0,
@@ -1781,30 +5656,120 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.025887656211853027
+        "loss": 0.02324291013858535
       }
     },
     {
       "epoch": 43,
       "lr": 8.090384591281558e-05,
-      "train_loss": 0.15046171573075381,
+      "train_loss": 0.27520009118658273,
       "validation": {
         "accuracy": 1.0,
         "macro_precision": 1.0,
@@ -1822,30 +5787,120 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.025668644905090333
+        "loss": 0.022594442083076996
       }
     },
     {
       "epoch": 44,
       "lr": 6.231651801325274e-05,
-      "train_loss": 0.14901519228111615,
+      "train_loss": 0.2721673971321916,
       "validation": {
         "accuracy": 1.0,
         "macro_precision": 1.0,
@@ -1863,30 +5918,120 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.025430518388748168
+        "loss": 0.023676867850802162
       }
     },
     {
       "epoch": 45,
       "lr": 4.6462895360110614e-05,
-      "train_loss": 0.1459804272109812,
+      "train_loss": 0.27394352382328846,
       "validation": {
         "accuracy": 1.0,
         "macro_precision": 1.0,
@@ -1904,30 +6049,120 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.025333493947982788
+        "loss": 0.02318636802109805
       }
     },
     {
       "epoch": 46,
       "lr": 3.340554495916993e-05,
-      "train_loss": 0.14576387947255914,
+      "train_loss": 0.27480872523599337,
       "validation": {
         "accuracy": 1.0,
         "macro_precision": 1.0,
@@ -1945,30 +6180,120 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.025267469882965087
+        "loss": 0.023046976802023975
       }
     },
     {
       "epoch": 47,
       "lr": 2.3195998207126902e-05,
-      "train_loss": 0.1434667096896605,
+      "train_loss": 0.273615304979018,
       "validation": {
         "accuracy": 1.0,
         "macro_precision": 1.0,
@@ -1986,30 +6311,120 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.025187066197395323
+        "loss": 0.022775684906677765
       }
     },
     {
       "epoch": 48,
       "lr": 1.5874547520714064e-05,
-      "train_loss": 0.1459450965577906,
+      "train_loss": 0.27293822601669193,
       "validation": {
         "accuracy": 1.0,
         "macro_precision": 1.0,
@@ -2027,30 +6442,120 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.02511346936225891
+        "loss": 0.022323385897007855
       }
     },
     {
       "epoch": 49,
       "lr": 1.1470087320937689e-05,
-      "train_loss": 0.15491401065479626,
+      "train_loss": 0.27383378796626867,
       "validation": {
         "accuracy": 1.0,
         "macro_precision": 1.0,
@@ -2068,30 +6573,120 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.02506653368473053
+        "loss": 0.02228302373127504
       }
     },
     {
       "epoch": 50,
       "lr": 1e-05,
-      "train_loss": 0.1467782367359508,
+      "train_loss": 0.2738936817553377,
       "validation": {
         "accuracy": 1.0,
         "macro_precision": 1.0,
@@ -2109,24 +6704,114 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 3
+            "support": 7
+          },
+          "No": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Please": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Thank You": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Yes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "Z": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
           }
         },
         "labels": [
           "Hello",
-          "J"
+          "J",
+          "No",
+          "Please",
+          "Thank You",
+          "Yes",
+          "Z"
         ],
         "confusion_matrix": [
           [
             7,
+            0,
+            0,
+            0,
+            0,
+            0,
             0
           ],
           [
             0,
-            3
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
           ]
         ],
-        "loss": 0.02504095435142517
+        "loss": 0.022451215508309277
       }
     }
   ]

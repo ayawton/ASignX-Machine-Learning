@@ -114,6 +114,9 @@ class HandDetector:
 
         self._history: Deque[List[Tuple[np.ndarray, str]]] = deque(maxlen=5)
         self._left_track: Deque[np.ndarray] = deque(maxlen=2)
+        self._right_track: Deque[np.ndarray] = deque(maxlen=2)
+        self._empty_frames: int = 0
+        self._last_rgb_frame: Optional[np.ndarray] = None
 
     def _is_duplicate(self, hand_a: HandLandmarks, hand_b: HandLandmarks) -> bool:
         """Determine if two hand detections represent the same physical hand."""
@@ -144,44 +147,92 @@ class HandDetector:
 
         return survivors
 
+    def _recent_history_frame(self, max_lookback: int = 3) -> List[Tuple[np.ndarray, str]]:
+        """Return the most recent non-empty handedness record within max_lookback frames."""
+        checked = 0
+        for frame_records in reversed(self._history):
+            checked += 1
+            if frame_records:
+                return frame_records
+            if checked >= max_lookback:
+                break
+        return []
+
     def _stabilize_handedness(
         self, candidates: List[Tuple[HandLandmarks, Any]]
     ) -> List[Tuple[HandLandmarks, Any]]:
         """Stabilize handedness predictions and resolve conflicting labels."""
         if not candidates:
             self._history.append([])
-            self._left_track.clear()
+            self._empty_frames += 1
+            # Tolerate a 1-frame dropout without discarding velocity tracks.
+            if self._empty_frames >= 2:
+                self._left_track.clear()
+                self._right_track.clear()
             return candidates
 
-        self._reacquire_fast_left_hand(candidates)
+        self._empty_frames = 0
+        self._reacquire_fast_hands(candidates)
 
+        # Match low-confidence detections against recent history using unique nearest-neighbor
+        # assignment so two nearby hands cannot collapse onto the same label.
+        prev_frame = self._recent_history_frame(max_lookback=3)
+        if prev_frame:
+            centroids = [self._centroid(hand_obj) for hand_obj, _ in candidates]
+            pairs: List[Tuple[float, int, str]] = []
+            for cand_idx, (hand_obj, _) in enumerate(candidates):
+                if hand_obj.handedness and hand_obj.score < 0.85:
+                    for prev_centroid, prev_label in prev_frame:
+                        dist = float(np.linalg.norm(centroids[cand_idx] - prev_centroid))
+                        if dist < 0.15:
+                            pairs.append((dist, cand_idx, prev_label))
+            pairs.sort(key=lambda item: item[0])
+            assigned_cands: set[int] = set()
+            assigned_labels: set[str] = {
+                hand_obj.handedness
+                for hand_obj, _ in candidates
+                if hand_obj.handedness and hand_obj.score >= 0.85
+            }
+            for _, cand_idx, prev_label in pairs:
+                if cand_idx in assigned_cands or prev_label in assigned_labels:
+                    continue
+                candidates[cand_idx][0].handedness = prev_label
+                assigned_cands.add(cand_idx)
+                assigned_labels.add(prev_label)
+
+        # Resolve remaining same-label conflicts for 2-hand detections: prefer temporal
+        # track continuity (handles crossed hands) before falling back to x-order.
         if len(candidates) == 2:
             h0, h1 = candidates[0][0], candidates[1][0]
             if h0.handedness is not None and h0.handedness == h1.handedness:
-                c0_x = float(np.mean([lm.x for lm in h0.landmarks]))
-                c1_x = float(np.mean([lm.x for lm in h1.landmarks]))
-                if c0_x < c1_x:
-                    candidates[0][0].handedness = "Right"
-                    candidates[1][0].handedness = "Left"
+                c0 = self._centroid(h0)
+                c1 = self._centroid(h1)
+                prev_by_label = {label: pt for pt, label in prev_frame}
+                if "Left" in prev_by_label and "Right" in prev_by_label:
+                    cost_lr = float(
+                        np.linalg.norm(c0 - prev_by_label["Left"])
+                        + np.linalg.norm(c1 - prev_by_label["Right"])
+                    )
+                    cost_rl = float(
+                        np.linalg.norm(c0 - prev_by_label["Right"])
+                        + np.linalg.norm(c1 - prev_by_label["Left"])
+                    )
+                    if cost_lr <= cost_rl:
+                        h0.handedness, h1.handedness = "Left", "Right"
+                    else:
+                        h0.handedness, h1.handedness = "Right", "Left"
+                elif float(c0[0]) < float(c1[0]):
+                    h0.handedness, h1.handedness = "Right", "Left"
                 else:
-                    candidates[0][0].handedness = "Left"
-                    candidates[1][0].handedness = "Right"
+                    h0.handedness, h1.handedness = "Left", "Right"
 
-        current_records: List[Tuple[np.ndarray, str]] = []
-        for hand_obj, _ in candidates:
-            centroid = np.mean([(lm.x, lm.y) for lm in hand_obj.landmarks], axis=0)
-            if hand_obj.handedness and self._history:
-                prev_frame = self._history[-1]
-                for prev_centroid, prev_label in prev_frame:
-                    if float(np.linalg.norm(centroid - prev_centroid)) < 0.15:
-                        if hand_obj.score < 0.85:
-                            hand_obj.handedness = prev_label
-                        break
-            if hand_obj.handedness:
-                current_records.append((centroid, hand_obj.handedness))
-
+        current_records: List[Tuple[np.ndarray, str]] = [
+            (self._centroid(hand_obj), hand_obj.handedness)
+            for hand_obj, _ in candidates
+            if hand_obj.handedness
+        ]
         self._history.append(current_records)
-        self._update_left_track(candidates)
+        self._update_hand_tracks(candidates)
         return candidates
 
     @staticmethod
@@ -189,32 +240,59 @@ class HandDetector:
         """Return the normalized 2D landmark centroid for a hand."""
         return np.mean([(lm.x, lm.y) for lm in hand.landmarks], axis=0)
 
-    def _reacquire_fast_left_hand(
-        self, candidates: List[Tuple[HandLandmarks, Any]]
-    ) -> None:
-        """Recover the left label when a fast movement defeats normal matching."""
-        if not self._left_track:
-            return
+    def _reacquire_fast_side(
+        self,
+        candidates: List[Tuple[HandLandmarks, Any]],
+        side: str,
+        track: Deque[np.ndarray],
+        claimed: set[int] | None = None,
+    ) -> int | None:
+        """Recover a missing side label when fast motion defeats normal proximity matching."""
+        if not track or not candidates:
+            return None
+        labels = {hand.handedness for hand, _ in candidates}
+        if side in labels:
+            return None
 
-        predicted = self._left_track[-1].copy()
-        if len(self._left_track) == 2:
-            predicted += self._left_track[-1] - self._left_track[-2]
+        predicted = track[-1].copy()
+        if len(track) == 2:
+            predicted += track[-1] - track[-2]
         predicted = np.clip(predicted, 0.0, 1.0)
 
-        nearest_hand, nearest_distance = min(
-            ((hand, float(np.linalg.norm(self._centroid(hand) - predicted))) for hand, _ in candidates),
-            key=lambda item: item[1],
-        )
-        labels = {hand.handedness for hand, _ in candidates}
+        eligible = [
+            (idx, hand, float(np.linalg.norm(self._centroid(hand) - predicted)))
+            for idx, (hand, _) in enumerate(candidates)
+            if claimed is None or idx not in claimed
+        ]
+        if not eligible:
+            return None
+        nearest_idx, nearest_hand, nearest_distance = min(eligible, key=lambda item: item[2])
         if (
             nearest_distance <= self.left_hand_motion_distance_threshold
-            and nearest_hand.handedness != "Left"
-            and "Left" not in labels
+            and nearest_hand.handedness != side
             # Motion history may repair uncertain labels, not override strong
             # evidence when a different physical hand enters the old location.
             and nearest_hand.score < 0.85
         ):
-            nearest_hand.handedness = "Left"
+            nearest_hand.handedness = side
+            return nearest_idx
+        return None
+
+    def _reacquire_fast_left_hand(
+        self, candidates: List[Tuple[HandLandmarks, Any]]
+    ) -> None:
+        """Recover the left label when a fast movement defeats normal matching."""
+        self._reacquire_fast_side(candidates, "Left", self._left_track)
+
+    def _reacquire_fast_hands(
+        self, candidates: List[Tuple[HandLandmarks, Any]]
+    ) -> None:
+        """Symmetrically recover either Left or Right hand labels after fast motion."""
+        claimed: set[int] = set()
+        for side, track in (("Left", self._left_track), ("Right", self._right_track)):
+            repaired = self._reacquire_fast_side(candidates, side, track, claimed)
+            if repaired is not None:
+                claimed.add(repaired)
 
     def _update_left_track(self, candidates: List[Tuple[HandLandmarks, Any]]) -> None:
         """Store only confirmed, current left-hand positions for next frame."""
@@ -223,6 +301,21 @@ class HandDetector:
                 self._left_track.append(self._centroid(hand))
                 return
         self._left_track.clear()
+
+    def _update_hand_tracks(self, candidates: List[Tuple[HandLandmarks, Any]]) -> None:
+        """Store confirmed Left and Right hand centroids for symmetric fast-motion tracking."""
+        seen: set[str] = set()
+        for hand, _ in candidates:
+            if hand.handedness == "Left" and "Left" not in seen:
+                self._left_track.append(self._centroid(hand))
+                seen.add("Left")
+            elif hand.handedness == "Right" and "Right" not in seen:
+                self._right_track.append(self._centroid(hand))
+                seen.add("Right")
+        if "Left" not in seen:
+            self._left_track.clear()
+        if "Right" not in seen:
+            self._right_track.clear()
 
     @staticmethod
     def _category_value(category: Any, attr: str, default: Any) -> Any:
@@ -286,6 +379,7 @@ class HandDetector:
     ) -> Tuple[HandDetectionResult, np.ndarray]:
         """Process a single BGR video frame and extract hand landmarks."""
         if frame is None or frame.size == 0:
+            self._last_rgb_frame = None
             return (
                 HandDetectionResult(
                     hand_detected=False,
@@ -306,6 +400,7 @@ class HandDetector:
         stamp = timestamp_ms if self.static_image_mode else self._last_timestamp_ms
         results = self._recover_missing_hands(rgb_frame, results, stamp)
         rgb_frame.flags.writeable = True
+        self._last_rgb_frame = rgb_frame
 
         raw_candidates: List[Tuple[HandLandmarks, Any]] = []
         hand_landmarks = getattr(results, "hand_landmarks", []) or []
@@ -366,6 +461,7 @@ class HandDetector:
 
     def close(self) -> None:
         """Release MediaPipe resources."""
+        self._last_rgb_frame = None
         if getattr(self, "_recovery_hands", None) is not None:
             self._recovery_hands.close()
             self._recovery_hands = None

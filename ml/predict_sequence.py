@@ -144,8 +144,6 @@ class SequencePredictor:
         if self.input_size in BODY_FEATURE_WIDTHS:
             masks = features[:, 126:].reshape(len(features), -1, 3)[:, :, 2]
             visible = (masks[:, 2] == 1) & (masks[:, 3] == 1) & (masks[:, 6:8] == 1).any(axis=1)
-            if self.input_size == TEMPLE_NUM_FEATURES:
-                visible &= (masks[:, 8:10] == 1).all(axis=1)
             if visible.mean() < self.min_visibility:
                 raise ValueError("Insufficient visible hands and shoulders")
             run = 0
@@ -153,6 +151,12 @@ class SequencePredictor:
                 run = 0 if valid else run + 1
                 if run > self.max_gap_frames:
                     raise ValueError("Body/hand tracking gap is too long")
+            if self.input_size == TEMPLE_NUM_FEATURES:
+                # Allow brief hand-over-face occlusion during signs like HELLO/THANK_YOU
+                # while still requiring temples to be visible across at least min_visibility.
+                temples_visible = (masks[:, 8:10] == 1).all(axis=1)
+                if temples_visible.mean() < self.min_visibility:
+                    raise ValueError("Insufficient visible face temple references")
         return features
 
     @torch.inference_mode()

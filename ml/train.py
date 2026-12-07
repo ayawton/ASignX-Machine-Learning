@@ -40,8 +40,13 @@ class TrainConfig:
     dropout: float = 0.2
     augment: bool = True
     use_kinematics: bool = True
+    extended_kinematics: bool = False
     residual: bool = True
     cosine_head: bool = True
+    cosine_margin: float = 0.1
+    warmup_epochs: int = 3
+    grad_clip_norm: float = 1.0
+    early_stopping_patience: int = 0
     validation_fraction: float = 0.15
     test_fraction: float = 0.15
     seed: int = 42
@@ -101,6 +106,12 @@ def train(
         raise ValueError("Invalid selection metric or label smoothing")
     if not math.isfinite(config.augmentation_scale) or config.augmentation_scale < 0:
         raise ValueError("augmentation_scale must be nonnegative and finite")
+    if not math.isfinite(config.cosine_margin) or not 0 <= config.cosine_margin < 1:
+        raise ValueError("cosine_margin must be in [0, 1)")
+    if config.warmup_epochs < 0 or config.early_stopping_patience < 0:
+        raise ValueError("warmup_epochs and early_stopping_patience must be nonnegative")
+    if not math.isfinite(config.grad_clip_norm) or config.grad_clip_norm < 0:
+        raise ValueError("grad_clip_norm must be nonnegative and finite")
     class_weights(torch.ones(2), config.class_weighting)
     if (
         config.batch_size < 1
@@ -109,6 +120,7 @@ def train(
         or not math.isfinite(config.learning_rate)
     ):
         raise ValueError("Batch size, epochs and learning rate must be positive and finite")
+    device = ("cuda" if torch.cuda.is_available() else "cpu") if config.device == "auto" else config.device
     output_path = Path(output)
     if output_path.suffix.lower() != ".pth":
         raise ValueError("Model output must have a .pth extension")
@@ -117,6 +129,11 @@ def train(
     random.seed(config.seed)
     np.random.seed(config.seed)
     torch.manual_seed(config.seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(config.seed)
+    if hasattr(torch.backends, "cudnn"):
+        torch.backends.cudnn.deterministic = True
+        torch.backends.cudnn.benchmark = False
 
     samples = read_samples(data_path)
     # Fail before writing any artifacts when handedness/contract is unusable.
@@ -188,13 +205,14 @@ def train(
         config.hidden_sizes,
         config.dropout,
         use_kinematics=config.use_kinematics,
+        extended_kinematics=config.extended_kinematics,
         residual=config.residual,
         cosine_head=config.cosine_head,
         static_hand_preprocessing=config.static_hand_preprocessing,
-    ).to(config.device)
+    ).to(device)
     initialization = {}
     if config.initial_checkpoint:
-        initial_model, initial_labels, _ = load_checkpoint(config.initial_checkpoint, config.device)
+        initial_model, initial_labels, _ = load_checkpoint(config.initial_checkpoint, device)
         if initial_labels != labels or initial_model.config != model.config:
             raise ValueError("Initial checkpoint labels, architecture and preprocessing must match the training configuration")
         model.load_state_dict(initial_model.state_dict())
@@ -206,26 +224,52 @@ def train(
     counts = torch.bincount(datasets["train"].targets, minlength=len(labels)).float()
     weights = class_weights(counts, config.class_weighting)
     criterion = nn.CrossEntropyLoss(
-        weight=weights.to(config.device) if weights is not None else None,
+        weight=weights.to(device) if weights is not None else None,
         label_smoothing=config.label_smoothing,
     )
+    # Apply weight decay only to 2D+ weight matrices, not LayerNorm, biases, or cosine log_scale.
+    decay_params = [p for p in model.parameters() if p.requires_grad and p.ndim >= 2]
+    no_decay_params = [p for p in model.parameters() if p.requires_grad and p.ndim < 2]
     optimizer = torch.optim.AdamW(
-        model.parameters(),
+        [
+            {"params": decay_params, "weight_decay": config.weight_decay},
+            {"params": no_decay_params, "weight_decay": 0.0},
+        ],
         lr=config.learning_rate,
-        weight_decay=config.weight_decay,
     )
-    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
-        optimizer,
-        T_max=max(1, config.epochs),
-        eta_min=min(1e-5, config.learning_rate * 0.1),
-    )
+    effective_warmup = min(config.warmup_epochs, max(0, config.epochs // 4))
+    eta_min = min(1e-5, config.learning_rate * 0.1)
+    if effective_warmup > 0:
+        warmup_scheduler = torch.optim.lr_scheduler.LinearLR(
+            optimizer,
+            start_factor=0.1,
+            end_factor=1.0,
+            total_iters=effective_warmup,
+        )
+        cosine_scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
+            optimizer,
+            T_max=max(1, config.epochs - effective_warmup),
+            eta_min=eta_min,
+        )
+        scheduler: torch.optim.lr_scheduler.LRScheduler = torch.optim.lr_scheduler.SequentialLR(
+            optimizer,
+            schedulers=[warmup_scheduler, cosine_scheduler],
+            milestones=[effective_warmup],
+        )
+    else:
+        scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
+            optimizer,
+            T_max=max(1, config.epochs),
+            eta_min=eta_min,
+        )
 
     best_score = -math.inf
     best_loss = math.inf
+    epochs_without_improvement = 0
     history = []
     initial_validation = None
     if config.initial_checkpoint:
-        initial_validation = _evaluate(model, loaders["validation"], labels, config.device)
+        initial_validation = _evaluate(model, loaders["validation"], labels, device)
         best_score = selection_score(initial_validation, config.selection_metric)
         best_loss = initial_validation['loss']
         save_checkpoint(output_path, model, labels,
@@ -238,17 +282,20 @@ def train(
         total = 0.0
         count = 0
         for features, targets in loaders["train"]:
-            features, targets = features.to(config.device), targets.to(config.device)
+            features, targets = features.to(device), targets.to(device)
             optimizer.zero_grad(set_to_none=True)
-            loss = criterion(model(features), targets)
+            logits = model(features, targets=targets, cosine_margin=config.cosine_margin)
+            loss = criterion(logits, targets)
             if not torch.isfinite(loss):
                 raise ValueError("Non-finite training loss; inspect data and learning rate")
             loss.backward()
+            if config.grad_clip_norm > 0:
+                torch.nn.utils.clip_grad_norm_(model.parameters(), config.grad_clip_norm)
             optimizer.step()
             total += float(loss.item()) * len(targets)
             count += len(targets)
         scheduler.step()
-        validation = _evaluate(model, loaders["validation"], labels, config.device)
+        validation = _evaluate(model, loaders["validation"], labels, device)
         if not math.isfinite(validation["loss"]):
             raise ValueError("Non-finite validation loss; inspect data and learning rate")
         current_lr = float(optimizer.param_groups[0]["lr"])
@@ -268,6 +315,7 @@ def train(
         if score > best_score or (score == best_score and validation["loss"] < best_loss):
             best_score = score
             best_loss = validation["loss"]
+            epochs_without_improvement = 0
             save_checkpoint(
                 output_path,
                 model,
@@ -277,14 +325,25 @@ def train(
                 splits=splits,
                 class_centroids=class_centroids,
             )
-    model, _, checkpoint = load_checkpoint(output_path, config.device)
+        else:
+            epochs_without_improvement += 1
+            if (
+                config.early_stopping_patience > 0
+                and epochs_without_improvement >= config.early_stopping_patience
+            ):
+                print(
+                    f"Early stopping at epoch {epoch} after "
+                    f"{epochs_without_improvement} epochs without validation improvement"
+                )
+                break
+    model, _, checkpoint = load_checkpoint(output_path, device)
     results = {
         "labels": labels,
         "best_epoch": checkpoint["training"]["best_epoch"],
         "validation": (initial_validation if checkpoint["training"]["best_epoch"] == 0 else
                        history[checkpoint["training"]["best_epoch"] - 1]["validation"]),
         "initial_validation": initial_validation,
-        "test": _evaluate(model, loaders["test"], labels, config.device) if config.evaluate_test else None,
+        "test": _evaluate(model, loaders["test"], labels, device) if config.evaluate_test else None,
         "selection_metric": config.selection_metric,
         "benchmark": "global_identity_groups" if config.group_plan else "legacy_session_groups_not_signer_independent",
         "history": history,
@@ -305,10 +364,24 @@ def main() -> None:
     parser.add_argument("--hidden-sizes", type=int, nargs="+", default=[128, 64])
     parser.add_argument("--dropout", type=float, default=0.2)
     parser.add_argument("--no-augment", action="store_false", dest="augment")
+    parser.add_argument(
+        "--extended-kinematics",
+        action="store_true",
+        help="Add thumb-to-knuckle distances and adjacent-finger spread angles (103-d kinematics)",
+    )
+    parser.add_argument("--cosine-margin", type=float, default=0.1, help="Training-only CosFace margin in [0, 1)")
+    parser.add_argument("--warmup-epochs", type=int, default=3, help="Linear LR warmup epochs")
+    parser.add_argument("--grad-clip-norm", type=float, default=1.0, help="Gradient L2 clip norm (0 disables)")
+    parser.add_argument(
+        "--early-stopping-patience",
+        type=int,
+        default=0,
+        help="Stop after N epochs without validation improvement (0 disables)",
+    )
     parser.add_argument("--validation-fraction", type=float, default=0.15)
     parser.add_argument("--test-fraction", type=float, default=0.15)
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--device", default="cpu")
+    parser.add_argument("--device", default="cpu", help="'cpu', 'cuda', or 'auto'")
     parser.add_argument("--selection-metric", choices=("macro_f1", "loss"), default="macro_f1")
     parser.add_argument("--class-weighting", choices=("none", "sqrt", "inverse"), default="inverse")
     parser.add_argument("--augmentation-scale", type=float, default=1.0)

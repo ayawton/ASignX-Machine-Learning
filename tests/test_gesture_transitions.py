@@ -139,3 +139,33 @@ def test_distinct_hands_keep_independent_trackers():
     result = router.update([left,right],timestamp=1.)
     assert len(result['static']) == 2
     assert set(router.hand_motion_gates) == {'Left','Right'}
+
+
+def test_post_dynamic_cooldown_blocks_immediate_trailing_static():
+    seq = Sequence()
+    router = UnifiedSignRecognizer(Static(), seq, velocity_threshold=.004, stable_frames=2, post_dynamic_cooldown=.5)
+    emitted_at = None
+    ghost_emitted = False
+    for i in range(100):
+        t = i / 30
+        x = min(max(t - .3, 0), 1.5) * .3
+        r = router.update([hand(x)], timestamp=t)
+        if r['dynamic_emitted']:
+            emitted_at = t
+        elif emitted_at is not None and t < emitted_at + .5:
+            if r['static'][0].emitted_label is not None:
+                ghost_emitted = True
+    assert emitted_at is not None
+    assert not ghost_emitted
+
+
+def test_scale_invariant_motion_gate_detects_smaller_distant_hand():
+    gate = MotionGate(velocity_threshold=.02, scale_invariant=True, reference_hand_size=.25)
+    small = np.zeros((21, 3), dtype=np.float32)
+    small[:, 0] = np.linspace(.5, .6, 21)  # hand_scale = 0.10 (distant hand)
+    small[:, 1] = .5
+    gate.update(small, 0.0)
+    moved = small.copy()
+    moved[8, 0] += .012  # raw delta < 0.02, but scaled by 0.25/0.10 = 2.5 -> 0.03 >= 0.02
+    vel, moving = gate.update(moved, 1 / 30)
+    assert moving and vel >= .02

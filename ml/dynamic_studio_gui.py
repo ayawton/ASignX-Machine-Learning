@@ -229,7 +229,14 @@ class DynamicStudio:
 
     def camera_worker(self, settings, camera_index):
         recorder = TakeRecorder(settings)
-        with WebcamStream(camera_index=camera_index, threaded=False, exposure=None) as camera:
+        with WebcamStream(
+            camera_index=camera_index,
+            width=640,
+            height=480,
+            threaded=False,
+            exposure=None,
+        ) as camera:
+            camera.set_exposure(None)
             from asignx.body_detector import BodyHandDetector
             detector_type = BodyHandDetector if settings.body_context or settings.temple_context else HandDetector
             with detector_type(max_num_hands=2) as detector:

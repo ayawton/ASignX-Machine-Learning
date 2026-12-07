@@ -20,6 +20,14 @@ KINEMATIC_EXTRA_FEATURES = NUM_JOINT_ANGLES + NUM_FINGERTIP_PAIRS + NUM_PALM_NOR
 KINEMATIC_NUM_FEATURES = NUM_FEATURES + KINEMATIC_EXTRA_FEATURES  # 91
 DUAL_KINEMATIC_NUM_FEATURES = KINEMATIC_NUM_FEATURES * 2  # 182
 
+# Extended static kinematic features per hand (opt-in):
+# + 8 thumb-tip-to-knuckle (MCP/PIP) distances + 4 adjacent-finger spread cosines = 103
+NUM_THUMB_KNUCKLE_PAIRS = 8
+NUM_FINGER_SPREAD_ANGLES = 4
+EXTENDED_KINEMATIC_EXTRA_FEATURES = NUM_THUMB_KNUCKLE_PAIRS + NUM_FINGER_SPREAD_ANGLES  # 12
+EXTENDED_KINEMATIC_NUM_FEATURES = KINEMATIC_NUM_FEATURES + EXTENDED_KINEMATIC_EXTRA_FEATURES  # 103
+DUAL_EXTENDED_KINEMATIC_NUM_FEATURES = EXTENDED_KINEMATIC_NUM_FEATURES * 2  # 206
+
 # Upper-body reference keypoints (Nose, Mouth, L_Shoulder, R_Shoulder, L_Elbow, R_Elbow)
 UPPER_BODY_KEYPOINTS = 6
 UPPER_BODY_FEATURES = UPPER_BODY_KEYPOINTS * 3  # 18
@@ -47,6 +55,22 @@ FINGERTIP_PAIRS: tuple[tuple[int, int], ...] = (
     (8, 12), (8, 16), (8, 20),
     (12, 16), (12, 20),
     (16, 20),
+)
+
+# 8 thumb-tip (4) to index/middle/ring/pinky MCP & PIP joints (disambiguates A/S/T/M/N/E)
+THUMB_KNUCKLE_PAIRS: tuple[tuple[int, int], ...] = (
+    (4, 5), (4, 6),
+    (4, 9), (4, 10),
+    (4, 13), (4, 14),
+    (4, 17), (4, 18),
+)
+
+# 4 adjacent-finger direction pairs ((base_a, tip_a), (base_b, tip_b)) for spread/abduction
+ADJACENT_FINGER_PAIRS: tuple[tuple[tuple[int, int], tuple[int, int]], ...] = (
+    ((1, 4), (5, 8)),    # Thumb vs Index
+    ((5, 8), (9, 12)),   # Index vs Middle (U/V/R/K)
+    ((9, 12), (13, 16)), # Middle vs Ring
+    ((13, 16), (17, 20)),# Ring vs Pinky
 )
 
 
@@ -107,13 +131,17 @@ def validate_features(features: np.ndarray) -> np.ndarray:
     return array
 
 
-def compute_kinematic_features(normalized_features: np.ndarray) -> np.ndarray:
-    """Enrich 63-dim normalized landmarks with 28 kinematic features -> 91 dims per hand.
+def compute_kinematic_features(
+    normalized_features: np.ndarray,
+    *,
+    extended: bool = False,
+) -> np.ndarray:
+    """Enrich 63-dim normalized landmarks with 28 (or 40 extended) kinematic features per hand.
 
     Accepts shapes:
-    - ``(63,)`` -> ``(91,)``
-    - ``(N, 63)`` -> ``(N, 91)``
-    - ``(T, 126)`` -> ``(T, 182)`` (dual-hand sequence)
+    - ``(63,)`` -> ``(91,)`` (or ``(103,)`` when ``extended=True``)
+    - ``(N, 63)`` -> ``(N, 91)`` (or ``(N, 103)``)
+    - ``(T, 126)`` -> ``(T, 182)`` (or ``(T, 206)``)
     """
     arr = np.asarray(normalized_features, dtype=np.float32)
     single_1d = arr.ndim == 1
@@ -125,8 +153,8 @@ def compute_kinematic_features(normalized_features: np.ndarray) -> np.ndarray:
         )
 
     if arr.shape[1] == DUAL_NUM_FEATURES:
-        left = compute_kinematic_features(arr[:, :NUM_FEATURES])
-        right = compute_kinematic_features(arr[:, NUM_FEATURES:])
+        left = compute_kinematic_features(arr[:, :NUM_FEATURES], extended=extended)
+        right = compute_kinematic_features(arr[:, NUM_FEATURES:], extended=extended)
         out = np.concatenate([left, right], axis=1)
         return out[0] if single_1d else out
 
@@ -165,7 +193,28 @@ def compute_kinematic_features(normalized_features: np.ndarray) -> np.ndarray:
         where=cross_norm > 1e-6,
     ).astype(np.float32)
 
-    enriched = np.concatenate([arr, angles, distances, normals], axis=1).astype(np.float32)
+    parts = [arr, angles, distances, normals]
+    if extended:
+        # 4. 8 Thumb-tip to MCP/PIP knuckle distances
+        thumb_dists = np.zeros((n_samples, NUM_THUMB_KNUCKLE_PAIRS), dtype=np.float32)
+        for idx, (i, j) in enumerate(THUMB_KNUCKLE_PAIRS):
+            thumb_dists[:, idx] = np.linalg.norm(points[:, i] - points[:, j], axis=1)
+
+        # 5. 4 Adjacent-finger spread angle cosines
+        spreads = np.zeros((n_samples, NUM_FINGER_SPREAD_ANGLES), dtype=np.float32)
+        for idx, ((a0, a1), (b0, b1)) in enumerate(ADJACENT_FINGER_PAIRS):
+            va = points[:, a1] - points[:, a0]
+            vb = points[:, b1] - points[:, b0]
+            denom = np.linalg.norm(va, axis=1) * np.linalg.norm(vb, axis=1)
+            valid = denom > 1e-6
+            cos_spread = np.zeros(n_samples, dtype=np.float32)
+            cos_spread[valid] = np.clip(
+                np.sum(va[valid] * vb[valid], axis=1) / denom[valid], -1.0, 1.0
+            )
+            spreads[:, idx] = cos_spread
+        parts.extend((thumb_dists, spreads))
+
+    enriched = np.concatenate(parts, axis=1).astype(np.float32)
     return enriched[0] if single_1d else enriched
 
 
@@ -176,8 +225,11 @@ def augment_landmarks_3d(
     max_z_deg: float = 18.0,
     max_tilt_deg: float = 10.0,
     jitter_std: float = 0.004,
+    xy_scale_jitter: float = 0.06,
+    z_scale_jitter: float = 0.12,
+    z_jitter_mult: float = 1.5,
 ) -> np.ndarray:
-    """Apply 3D geometric rotation and sensor jitter to a 63-dim normalized feature vector."""
+    """Apply 3D rotation, anisotropic proportion scaling, and sensor jitter to 63-dim features."""
     rng = rng or np.random.default_rng()
     arr = np.asarray(features, dtype=np.float32)
     if arr.shape != (NUM_FEATURES,):
@@ -185,6 +237,13 @@ def augment_landmarks_3d(
     points = arr.reshape(21, 3).copy()
     if np.allclose(points, 0.0):
         return arr.copy()
+
+    # Anisotropic per-axis hand-proportion & monocular depth (z) scaling
+    if xy_scale_jitter > 0 or z_scale_jitter > 0:
+        sx = float(rng.uniform(max(0.5, 1.0 - xy_scale_jitter), 1.0 + xy_scale_jitter)) if xy_scale_jitter > 0 else 1.0
+        sy = float(rng.uniform(max(0.5, 1.0 - xy_scale_jitter), 1.0 + xy_scale_jitter)) if xy_scale_jitter > 0 else 1.0
+        sz = float(rng.uniform(max(0.5, 1.0 - z_scale_jitter), 1.0 + z_scale_jitter)) if z_scale_jitter > 0 else 1.0
+        points *= np.array([sx, sy, sz], dtype=np.float32)
 
     # Random 3D Euler angles (pitch, yaw, roll/in-plane)
     rx = np.deg2rad(rng.uniform(-max_tilt_deg, max_tilt_deg))
@@ -202,7 +261,8 @@ def augment_landmarks_3d(
 
     rotated = points @ rot.T
     if jitter_std > 0:
-        jitter = rng.normal(0.0, jitter_std, size=rotated.shape).astype(np.float32)
+        axis_std = np.array([jitter_std, jitter_std, jitter_std * z_jitter_mult], dtype=np.float32)
+        jitter = (rng.normal(0.0, 1.0, size=rotated.shape).astype(np.float32)) * axis_std
         jitter[0] = 0.0  # Keep wrist anchored at origin
         rotated += jitter
 

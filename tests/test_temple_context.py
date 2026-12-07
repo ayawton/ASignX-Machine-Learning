@@ -179,3 +179,54 @@ def test_standard_body_cli_includes_temples_and_legacy_is_explicit(module_name,r
     module.main()
     assert captured['body_context'] is True
     assert captured['temple_context'] is temples
+
+
+def test_body_context_kinematics_and_safe_augmentation():
+    import torch
+    from ml.body_context import augment_body_sequence, mirror_body_sequence
+    seq = np.stack([context_features(hands(i * .002), references(), temple_context=True) for i in range(30)])
+    model = SignLSTM(2, input_size=180, hidden_size=16, num_layers=1, use_kinematics=True)
+    assert model.use_kinematics is True
+    out = model(torch.from_numpy(seq).unsqueeze(0))
+    assert out.shape == (1, 2) and torch.isfinite(out).all()
+
+    aug = augment_body_sequence(seq, rng=np.random.default_rng(7), mirror_prob=0.0)
+    assert aug.shape == (30, 180) and np.isfinite(aug).all()
+    assert not aug[:, :63].any()  # absent Left hand stays strictly zero
+    vis = aug[:, 126:].reshape(30, -1, 3)[:, :, 2]
+    assert set(np.unique(vis)).issubset({0.0, 1.0})
+
+    # Verify horizontal mirror matches mirroring raw image x-coords & Left/Right labels
+    raw_hands = hands(.04)
+    raw_refs = references()
+    mirrored_hands = [
+        SimpleNamespace(
+            handedness="Left" if h.handedness == "Right" else "Right",
+            to_numpy=lambda h=h: np.column_stack((1.0 - h.to_numpy()[:, 0], h.to_numpy()[:, 1:])).astype(np.float32),
+        )
+        for h in raw_hands
+    ]
+    mirrored_refs = raw_refs[[0, 1, 3, 2, 5, 4, 7, 6]].copy()
+    mirrored_refs[:, 0] = 1.0 - mirrored_refs[:, 0]
+
+    for use_temples in (False, True):
+        orig_feat = context_features(raw_hands, raw_refs, temple_context=use_temples)
+        expected = context_features(mirrored_hands, mirrored_refs, temple_context=use_temples)
+        actual = mirror_body_sequence(orig_feat)
+        np.testing.assert_allclose(actual, expected, atol=1e-6)
+        # Applying mirror twice recovers original
+        np.testing.assert_allclose(mirror_body_sequence(actual), orig_feat, atol=1e-6)
+
+
+def test_brief_temple_occlusion_does_not_drop_take(tmp_path):
+    path = tmp_path / 'temple.pth'
+    save_sequence_checkpoint(path, SignLSTM(2, input_size=180, hidden_size=8, num_layers=1), ['HELLO', 'YES'])
+    predictor = SequencePredictor(path, confidence_threshold=0)
+    occluded = references().copy()
+    occluded[6:8] = np.nan
+    frames = []
+    for i in range(30):
+        # Simulate 6 frames (0.4s) of hand-over-face temple occlusion mid-gesture
+        refs = occluded if 10 <= i < 16 else references()
+        frames.append((i / 15, context_features(hands(i * .001), refs, temple_context=True)))
+    assert predictor.predict_take(frames).label in ('HELLO', 'YES')

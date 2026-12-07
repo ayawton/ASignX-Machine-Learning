@@ -13,7 +13,7 @@ import numpy as np
 import torch
 from torch.utils.data import Dataset
 
-from ml.body_context import sequence_contract
+from ml.body_context import BODY_FEATURE_WIDTHS, augment_body_sequence, sequence_contract
 from ml.sequence_io import SequenceSample, save_sequence_file, load_sequence_file, read_sequence_dir
 
 from ml.preprocessing import (
@@ -182,8 +182,7 @@ class SequenceDataset(Dataset):
         self.targets = torch.tensor(
             [label_to_index[samples[index].label] for index in indices], dtype=torch.long
         )
-        # Hand-only spatial augmentation cannot rotate mixed body/mask columns.
-        self.augment = bool(augment) and self.raw_features.shape[-1] in (63, 126)
+        self.augment = bool(augment) and self.raw_features.shape[-1] in (63, 126, *BODY_FEATURE_WIDTHS)
         self.rng = np.random.default_rng(seed)
 
     def __len__(self) -> int:
@@ -191,6 +190,9 @@ class SequenceDataset(Dataset):
 
     def __getitem__(self, index: int) -> tuple[torch.Tensor, torch.Tensor]:
         if self.augment and self.rng.random() < 0.75:
+            if self.raw_features.shape[-1] in BODY_FEATURE_WIDTHS:
+                aug = augment_body_sequence(self.raw_features[index], rng=self.rng)
+                return torch.from_numpy(aug), self.targets[index]
             from ml.preprocessing import augment_sequence_3d
 
             aug = augment_sequence_3d(self.raw_features[index], rng=self.rng)

@@ -123,3 +123,118 @@ def resample_context(features, target_length):
         valid_hand = np.any(features[lo, slot*63:(slot+1)*63], axis=1) & np.any(features[hi, slot*63:(slot+1)*63], axis=1)
         out[:, slot*63:(slot+1)*63] *= valid_hand[:, None]
     return out
+
+
+def mirror_body_sequence(sequence: np.ndarray) -> np.ndarray:
+    """Horizontally mirror a 150- or 180-feature body-context sequence (Left <-> Right)."""
+    arr = np.asarray(sequence, dtype=np.float32)
+    single_1d = arr.ndim == 1
+    if single_1d:
+        arr = arr[None, :]
+    if arr.ndim != 2 or arr.shape[1] not in BODY_FEATURE_WIDTHS:
+        raise ValueError(f"Expected body-context width in {BODY_FEATURE_WIDTHS}, got {arr.shape}")
+
+    steps, width = arr.shape
+    out = arr.copy()
+
+    # 1. Swap Left (0:63) <-> Right (63:126) hand slots and negate hand-local x
+    left = arr[:, :63].copy()
+    right = arr[:, 63:126].copy()
+    left[:, 0::3] *= -1.0
+    right[:, 0::3] *= -1.0
+    out[:, :63] = right
+    out[:, 63:126] = left
+
+    # 2. Upper-body anchors (126:150): [nose, chin, L_sh, R_sh, L_el, R_el, L_wr, R_wr]
+    ctx = arr[:, 126:150].reshape(steps, 8, 3).copy()
+    ctx = ctx[:, [0, 1, 3, 2, 5, 4, 7, 6], :]
+    ctx[:, :, 0] *= -1.0
+    out[:, 126:150] = ctx.reshape(steps, 24)
+
+    # 3. Temple anchors (150:156) and hand-to-temple offsets (156:180)
+    if width == TEMPLE_NUM_FEATURES:
+        anchors = arr[:, 150:156].reshape(steps, 2, 3).copy()
+        anchors = anchors[:, [1, 0], :]
+        anchors[:, :, 0] *= -1.0
+        out[:, 150:156] = anchors.reshape(steps, 6)
+
+        offsets = arr[:, 156:180].reshape(steps, 2, 2, 2, 3).copy()
+        # Swap hand slot (axis 1: Left <-> Right) and temple anchor (axis 2: 127 <-> 356)
+        offsets = offsets[:, ::-1, ::-1, :, :]
+        offsets[:, :, :, :, 0] *= -1.0
+        out[:, 156:180] = offsets.reshape(steps, 24)
+
+    out[out == 0] = 0.0
+    return out[0] if single_1d else out
+
+
+def augment_body_sequence(
+    sequence: np.ndarray,
+    rng: np.random.Generator | None = None,
+    *,
+    max_z_deg: float = 10.0,
+    max_tilt_deg: float = 6.0,
+    hand_jitter_std: float = 0.003,
+    body_jitter_std: float = 0.004,
+    body_scale_jitter: float = 0.06,
+    body_shift_jitter: float = 0.025,
+    max_trim_ratio: float = 0.10,
+    mirror_prob: float = 0.5,
+) -> np.ndarray:
+    """Safely augment 150/180-feature body-context sequences without corrupting visibility masks."""
+    rng = rng or np.random.default_rng()
+    out = np.asarray(sequence, dtype=np.float32).copy()
+    if out.ndim != 2 or out.shape[1] not in BODY_FEATURE_WIDTHS:
+        raise ValueError(f"Expected body-context sequence width in {BODY_FEATURE_WIDTHS}, got {out.shape}")
+
+    if mirror_prob > 0 and rng.random() < mirror_prob:
+        out = mirror_body_sequence(out)
+
+    steps, width = out.shape
+
+    # 1. Clip-wide 3D rotation + jitter on each visible wrist-local 63-dim hand block
+    rx = np.deg2rad(rng.uniform(-max_tilt_deg, max_tilt_deg))
+    ry = np.deg2rad(rng.uniform(-max_tilt_deg, max_tilt_deg))
+    rz = np.deg2rad(rng.uniform(-max_z_deg, max_z_deg))
+    cx, sx = np.cos(rx), np.sin(rx)
+    cy, sy = np.cos(ry), np.sin(ry)
+    cz, sz = np.cos(rz), np.sin(rz)
+    rot_x = np.array([[1, 0, 0], [0, cx, -sx], [0, sx, cx]], dtype=np.float32)
+    rot_y = np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]], dtype=np.float32)
+    rot_z = np.array([[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]], dtype=np.float32)
+    rot = rot_z @ rot_y @ rot_x
+
+    hands = out[:, :126].reshape(steps, 2, 21, 3)
+    valid_hands = np.any(np.abs(hands) > 1e-7, axis=(2, 3))
+    rotated = hands @ rot.T
+    if hand_jitter_std > 0:
+        noise = rng.normal(0.0, hand_jitter_std, size=rotated.shape).astype(np.float32)
+        noise[:, :, 0, :] = 0.0  # Keep hand-local wrist anchored at origin
+        rotated = rotated + noise
+    hands = np.where(valid_hands[:, :, None, None], rotated, 0.0)
+    out[:, :126] = hands.reshape(steps, 126)
+
+    # 2. Body/temple image-plane context: keep visibility flags strictly binary
+    ctx = out[:, 126:].reshape(steps, -1, 3)
+    vis = ctx[:, :, 2] > 0.5
+    scale = float(rng.uniform(1.0 - body_scale_jitter, 1.0 + body_scale_jitter))
+    ctx[:, :, :2] *= scale
+    # Anchor triples (first 8 for v2, first 10 for v3) can shift slightly; offsets (156:180) are relative
+    anchor_count = 10 if width == TEMPLE_NUM_FEATURES else 8
+    shift = rng.uniform(-body_shift_jitter, body_shift_jitter, size=(1, 1, 2)).astype(np.float32)
+    ctx[:, :anchor_count, :2] += shift
+    if body_jitter_std > 0:
+        ctx[:, :, :2] += rng.normal(0.0, body_jitter_std, size=ctx[:, :, :2].shape).astype(np.float32)
+    ctx[:, :, 2] = vis.astype(np.float32)
+    ctx[:, :, :2] *= vis[:, :, None]
+    out[:, 126:] = ctx.reshape(steps, width - 126)
+
+    # 3. Mild temporal crop/phase jitter via visibility-safe resampling
+    if steps >= 10 and max_trim_ratio > 0 and rng.random() < 0.5:
+        max_trim = max(1, int(steps * max_trim_ratio))
+        start = int(rng.integers(0, max_trim + 1))
+        end = steps - int(rng.integers(0, max_trim + 1))
+        if end - start >= max(6, steps // 2):
+            out = resample_context(out[start:end], steps)
+
+    return out.astype(np.float32)

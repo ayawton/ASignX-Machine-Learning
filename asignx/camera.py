@@ -119,11 +119,13 @@ class WebcamStream:
         # Minimize driver buffering to prevent lag
         self._cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
 
-        # Attempt to set MJPG fourcc for highest FPS support on USB webcams
-        try:
-            self._cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*"MJPG"))
-        except Exception:
-            pass
+        # Request MJPG only for HD resolutions (> 640x480); at standard 640x480,
+        # native uncompressed streams avoid DirectShow MJPG stalls on USB 2.0 webcams.
+        if (self.width or 0) > 640 or (self.height or 0) > 480:
+            try:
+                self._cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*"MJPG"))
+            except Exception:
+                pass
 
         # Set resolution if specified
         if self.width is not None and self.height is not None:
